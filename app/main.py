@@ -5,9 +5,10 @@ from pydantic import BaseModel
 from fastapi import FastAPI, status, Depends, HTTPException
 from fastapi.security import APIKeyHeader
 
-from chatbots.base import ChatMessage, Chatbot
-from chatbots.dummy import DummyChatbot
-from config import settings
+from app.chatbots.base import ChatMessage, Chatbot
+from app.chatbots.dummy import DummyChatbot
+from app.chatbots.psychotherapy.chatbot import get_psychotherapy_patient_chatbot_v1
+from app.config import settings
 
 
 app = FastAPI(
@@ -31,10 +32,11 @@ def verify_api_key(api_key: str = Depends(api_key_header)) -> None:
 
 
 chatbots: dict[str, Chatbot] = {
-    "dating_partner_chatbot_v1": DummyChatbot(
+    "dummy_v1": DummyChatbot(
         expected_num_good_user_messages=3,
         max_num_bad_user_messages=2,
     ),
+    "psychotherapy_patient_chatbot_v1": get_psychotherapy_patient_chatbot_v1(),
 }
 
 

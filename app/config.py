@@ -8,7 +8,10 @@ class Settings(BaseSettings):
 
     # Security
     API_KEY_1: str = Field(..., description="The first API key of this service")
-    API_KEY_2: str | None = Field(..., description="The second API key of this service, if any")
+    API_KEY_2: str | None = Field(None, description="The second API key of this service, if any")
+
+    # LLM APIs
+    OPENAI_API_KEY: str = Field(..., description="The API key for the OpenAI API")
 
     # Environment
     DEBUG: bool = Field(..., description="Enable or disable debug mode")

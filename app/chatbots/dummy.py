@@ -1,6 +1,6 @@
 from typing import Any
 
-from chatbots.base import ChatMessage, ChatbotResponseMessage, ChatbotProcessOutput, Chatbot
+from app.chatbots.base import ChatMessage, ChatbotResponseMessage, ChatbotProcessOutput, Chatbot
 
 
 class DummyChatbot(Chatbot):
