@@ -8,6 +8,7 @@ from fastapi.security import APIKeyHeader
 from app.chatbots.base import ChatMessage, Chatbot
 from app.chatbots.dummy import DummyChatbot
 from app.chatbots.psychotherapy.chatbot import get_psychotherapy_patient_chatbot_v1
+from app.chatbots.dating.chatbot import get_dating_partner_chatbot_v1
 from app.config import settings
 
 
@@ -37,6 +38,7 @@ chatbots: dict[str, Chatbot] = {
         max_num_bad_user_messages=2,
     ),
     "psychotherapy_patient_chatbot_v1": get_psychotherapy_patient_chatbot_v1(),
+    "dating_partner_chatbot_v1": get_dating_partner_chatbot_v1(),
 }
 
 

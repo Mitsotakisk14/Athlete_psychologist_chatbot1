@@ -134,7 +134,7 @@ class UserTraitsExtractionProcessBlock(ProcessBlock):
         langchain_messages: list[BaseMessage] = context["langchain_messages"]
         last_user_message_class_metadata: HumanMessageClassMetadata = context["last_user_message_class_metadata"]
         last_user_traits: dict[str, Any] = context["last_user_traits"]
-        if last_user_message_class_metadata.name == "sufficient":
+        if last_user_message_class_metadata.name == "sufficient_answer":
             last_user_traits = self._user_traits_extractor(langchain_messages)
         return self._next_process_block.process({
             **context,
