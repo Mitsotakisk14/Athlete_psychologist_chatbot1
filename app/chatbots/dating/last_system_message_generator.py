@@ -16,7 +16,7 @@ class LastSystemMessageGenerator:
             "Provide a new message following the JSON schema."
         )
         if not do_human_messages_exist:
-            message += "\nBegin with a friendly greeting and assurance of privacy."
+            message += "\nBegin with a friendly greeting."
         else:
             assert last_human_message_class_metadata is not None
             last_human_message_class_name = last_human_message_class_metadata.name
