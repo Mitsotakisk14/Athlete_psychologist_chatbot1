@@ -35,7 +35,6 @@ Follow this schema (not including fields when information is missing):
         "neuroticism": str
     },
     "additional_info": str
-  
 }"""
         message += "\n\nExtraction instructions:"
         for trait_metadata in self.traits_metadata:
