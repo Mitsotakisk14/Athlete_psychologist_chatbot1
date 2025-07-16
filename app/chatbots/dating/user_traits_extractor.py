@@ -22,6 +22,7 @@ Follow this schema (not including fields when information is missing):
         "age_range": str,
         "lifestyle": str,
         "values": str
+
     },
     "personal_boundaries": str,
     "relationship_goals": str,
@@ -32,7 +33,9 @@ Follow this schema (not including fields when information is missing):
         "extraversion": str,
         "agreeableness": str,
         "neuroticism": str
-    }
+    },
+    "additional_info": str
+  
 }"""
         message += "\n\nExtraction instructions:"
         for trait_metadata in self.traits_metadata:

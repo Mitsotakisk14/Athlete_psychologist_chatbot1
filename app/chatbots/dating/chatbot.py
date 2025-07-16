@@ -198,7 +198,7 @@ class CompletionProcessBlock(ProcessBlock):
 
     def process(self, context: dict[str, Any]) -> ProcessBlockOutput:
         return CompleteProcessBlockOutput(
-            assistant_message_content="Thank you for providing all needed information!",
+            assistant_message_content="Thank you so much for sharing—it really helps me find better matches for you! 😊",
             context=context,
         )
 
@@ -365,10 +365,16 @@ traits_metadata = [
         extraction_instructions=(
             "Description of user’s preferred communication approach."
         )
+    ),  TraitMetadata(
+        trait_name="additional_info",
+        question_instructions=(
+            "Ask: “Is there anything else you’d like me to know about you or your preferences?”"
+        ),
+        extraction_instructions="Any extra details the user volunteered beyond the previous questions."
     ),
+    
     # big_five_personality is inferred later, not asked directly
 ]
-
 
 def get_dating_partner_chatbot_v1() -> DatingPartnerChatbotV1:
     from app.chatbots.dating.user_traits_extractor import UserTraitsExtractionLastSystemMessageGenerator
