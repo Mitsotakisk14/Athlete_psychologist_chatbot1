@@ -1,5 +1,5 @@
-from app.chatbots.dating.trait_metadata import TraitMetadata
-from app.chatbots.dating.human_message_class_metadata import HumanMessageClassMetadata
+from app.chatbots.athlete.trait_metadata import TraitMetadata
+from app.chatbots.athlete.human_message_class_metadata import HumanMessageClassMetadata
 
 
 class LastSystemMessageGenerator:

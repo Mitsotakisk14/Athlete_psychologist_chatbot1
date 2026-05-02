@@ -1,3 +1,4 @@
+"""Sports communication interview chatbot (v1). Public API: chatbot_id ``athlete_chatbot_v1``, factory ``get_athlete_chatbot_v1``."""
 from typing import Any
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
@@ -5,11 +6,11 @@ from dataclasses import dataclass
 from langchain_core.messages import BaseMessage
 
 from app.chatbots.base import ChatMessage, ChatbotResponseMessage, ChatbotProcessOutput, Chatbot
-from app.chatbots.dating.utils import chat_message_to_langchain_message
-from app.chatbots.dating.human_message_classifier import HumanMessageClassMetadata, HumanMessageClassifier
-from app.chatbots.dating.trait_metadata import TraitMetadata
-from app.chatbots.dating.user_traits_extractor import UserTraitsExtractor
-from app.chatbots.dating.chat_ai_message_generator import ChatAIMessageGenerator
+from app.chatbots.athlete.utils import chat_message_to_langchain_message
+from app.chatbots.athlete.human_message_classifier import HumanMessageClassMetadata, HumanMessageClassifier
+from app.chatbots.athlete.trait_metadata import TraitMetadata
+from app.chatbots.athlete.user_traits_extractor import UserTraitsExtractor
+from app.chatbots.athlete.chat_ai_message_generator import ChatAIMessageGenerator
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -198,19 +199,22 @@ class CompletionProcessBlock(ProcessBlock):
 
     def process(self, context: dict[str, Any]) -> ProcessBlockOutput:
         return CompleteProcessBlockOutput(
-            assistant_message_content="Thank you so much for sharing—it really helps me find better matches for you! 😊",
+            assistant_message_content=(
+                "Thank you for sharing. It really helps us to understand how to communicate with you in a way that supports "
+                "your performance and confidence better."
+            ),
             context=context,
         )
 
 
 @dataclass(kw_only=True)
-class DatingPartnerChatbotV1State:
+class AthleteChatbotV1State:
     human_messages_classes_counts: dict[str, int]
     last_human_message_class_name: str | None
     last_user_traits: dict[str, Any]
 
 
-class DatingPartnerChatbotV1(Chatbot):
+class AthleteChatbotV1(Chatbot):
     def __init__(
             self,
             user_message_classifier: HumanMessageClassifier,
@@ -323,66 +327,106 @@ human_message_classes_metadata = [
 
 traits_metadata = [
     TraitMetadata(
-        trait_name="dating_intent",
+        trait_name="preferred_feedback_style",
         question_instructions=(
-            "Ask: “What kind of connection are you looking for—"
-            "something casual, or a more serious long-term relationship?”"
-        ),
-        extraction_instructions="User’s stated intent: 'casual' or 'long_term'."
-    ),
-    TraitMetadata(
-        trait_name="preferred_traits",
-        question_instructions=(
-            "Ask: “What qualities or values do you really appreciate in a partner? "
-            "Feel free to mention age or lifestyle habits too.”"
+            "Ask: “When a coach wants you to improve something, what kind of feedback helps you most?”"
         ),
         extraction_instructions=(
-            "List of partner preferences: gender, age_range, lifestyle, values."
+            "Preferred feedback style and format (e.g., direct vs supportive tone, brief vs detailed, public vs private), "
+            "in the user’s own words."
+        ),
+    ),
+    TraitMetadata(
+        trait_name="response_to_criticism",
+        question_instructions=(
+            "Ask: “If a coach points out a mistake during training or after a match, how do you usually react at first?”"
+        ),
+        extraction_instructions=(
+            "Initial reaction to criticism or mistakes (e.g., calm, frustrated, defensive, motivated), in the user’s own words."
+        ),
+    ),
+    TraitMetadata(
+        trait_name="recovery_after_feedback",
+        question_instructions=(
+            "Ask: “What helps you reset and focus again after that?”"
+        ),
+        extraction_instructions=(
+            "What helps the user recover focus (e.g., time, clear next steps, encouragement, space, explanation)."
+        ),
+    ),
+    TraitMetadata(
+        trait_name="structure_vs_autonomy",
+        question_instructions=(
+            "Ask: “Do you perform best with very clear structure from a coach, or with more freedom to manage things your own way?”"
+        ),
+        extraction_instructions=(
+            "Preference for structure vs autonomy, with any nuance (what kind of structure/freedom helps)."
         )
     ),
     TraitMetadata(
-        trait_name="personal_boundaries",
+        trait_name="motivation_triggers",
         question_instructions=(
-            "Ask: “Do you have any personal boundaries—pace of communication or topics "
-            "you’d rather avoid at first?”"
-        ),
-        extraction_instructions="Any comfort rules or limits the user shares."
-    ),
-    TraitMetadata(
-        trait_name="relationship_goals",
-        question_instructions=(
-            "Ask: “Imagine your ideal relationship—what do you hope to share "
-            "or achieve together?”"
-        ),
-        extraction_instructions="User’s relationship aspirations."
-    ),
-    TraitMetadata(
-        trait_name="communication_style",
-        question_instructions=(
-            "Ask: “How do you like to communicate when you really like someone—"
-            "lots of messages, playful banter, heartfelt texts?”"
+            "Ask: “What kind of communication from a coach motivates you the most?”"
         ),
         extraction_instructions=(
-            "Description of user’s preferred communication approach."
-        )
+            "What motivates the user (e.g., challenge, praise, clarity, belief, recognition), in their own words."
+        ),
     ),
     TraitMetadata(
-        trait_name="additional_info",
+        trait_name="demotivation_triggers",
         question_instructions=(
-            "Ask: “Is there anything else you’d like me to know about you or your preferences?”"
+            "Ask: “What kind of communication has the opposite effect on you?”"
         ),
-        extraction_instructions="Any extra details the user volunteered beyond the previous questions."
+        extraction_instructions=(
+            "What reduces motivation (e.g., harsh tone, vagueness, public criticism, pressure), in their own words."
+        ),
     ),
-    # big_five_personality is inferred later, not asked directly
+    TraitMetadata(
+        trait_name="pressure_communication_preference",
+        question_instructions=(
+            "Ask: “In high-pressure moments, how do you want a coach to communicate with you?” "
+            "If needed, you can add: “For example—short direct instruction, emotional support, tactical detail, or a little space first?”"
+        ),
+        extraction_instructions=(
+            "Preferred coach communication under pressure (style, amount of detail, emotional support vs space)."
+        ),
+    ),
+    TraitMetadata(
+        trait_name="coach_trust_builders",
+        question_instructions=(
+            "Ask: “What helps you trust a coach and communicate well with them over time?”"
+        ),
+        extraction_instructions=(
+            "Trust-building factors (e.g., honesty, consistency, fairness, competence, respect), in the user’s words."
+        ),
+    ),
+    TraitMetadata(
+        trait_name="communication_barriers",
+        question_instructions=(
+            "Ask: “What usually makes communication with a coach difficult for you?”"
+        ),
+        extraction_instructions=(
+            "Common friction points (e.g., tone, misunderstanding, being interrupted, lack of clarity), in the user’s words."
+        ),
+    ),
+    TraitMetadata(
+        trait_name="coach_best_practice_summary",
+        question_instructions=(
+            "Ask: “If you could tell a coach one thing about how to get the best out of you, what would it be?”"
+        ),
+        extraction_instructions=(
+            "A short, actionable summary sentence in the user’s own words. Do not generalize beyond what they said."
+        ),
+    ),
 ]
 
 
-def get_dating_partner_chatbot_v1() -> DatingPartnerChatbotV1:
-    from app.chatbots.dating.user_traits_extractor import UserTraitsExtractionLastSystemMessageGenerator
-    from app.chatbots.dating.first_system_message_generator import FirstSystemMessageGenerator
-    from app.chatbots.dating.last_system_message_generator import LastSystemMessageGenerator
+def get_athlete_chatbot_v1() -> AthleteChatbotV1:
+    from app.chatbots.athlete.user_traits_extractor import UserTraitsExtractionLastSystemMessageGenerator
+    from app.chatbots.athlete.first_system_message_generator import FirstSystemMessageGenerator
+    from app.chatbots.athlete.last_system_message_generator import LastSystemMessageGenerator
     from app.config import settings
-    return DatingPartnerChatbotV1(
+    return AthleteChatbotV1(
         user_message_classifier=HumanMessageClassifier(
             model_name="gpt-4o",
             model_provider="openai",

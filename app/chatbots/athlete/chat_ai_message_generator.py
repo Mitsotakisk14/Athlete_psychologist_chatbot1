@@ -4,11 +4,11 @@ from langchain.chat_models import init_chat_model
 from langchain_core.messages import BaseMessage, SystemMessage
 
 
-from app.chatbots.psychotherapy.utils import deserialize_json
-from app.chatbots.psychotherapy.trait_metadata import TraitMetadata
-from app.chatbots.psychotherapy.human_message_class_metadata import HumanMessageClassMetadata
-from app.chatbots.psychotherapy.first_system_message_generator import FirstSystemMessageGenerator
-from app.chatbots.psychotherapy.last_system_message_generator import LastSystemMessageGenerator
+from app.chatbots.athlete.utils import deserialize_json
+from app.chatbots.athlete.trait_metadata import TraitMetadata
+from app.chatbots.athlete.human_message_class_metadata import HumanMessageClassMetadata
+from app.chatbots.athlete.first_system_message_generator import FirstSystemMessageGenerator
+from app.chatbots.athlete.last_system_message_generator import LastSystemMessageGenerator
 
 
 @dataclass(frozen=True, kw_only=True)

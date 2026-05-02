@@ -1,8 +1,8 @@
 from langchain.chat_models import init_chat_model
 from langchain_core.messages import BaseMessage, SystemMessage
 
-from app.chatbots.psychotherapy.utils import deserialize_json
-from app.chatbots.psychotherapy.human_message_class_metadata import HumanMessageClassMetadata
+from app.chatbots.athlete.utils import deserialize_json
+from app.chatbots.athlete.human_message_class_metadata import HumanMessageClassMetadata
 
 
 class HumanMessageClassifier:
@@ -17,14 +17,10 @@ class HumanMessageClassifier:
         self.human_message_classes_metadata = human_message_classes_metadata
 
     def __call__(self, ui_messages: list[BaseMessage]) -> HumanMessageClassMetadata:
-        system_message_content = "Classify the last user message to one of the following classes:"
+        system_message_content = "Classify the last user message:"
         for human_message_class_metadata in self.human_message_classes_metadata:
             system_message_content += f"\n- {human_message_class_metadata.name}: {human_message_class_metadata.description}"
-        system_message_content += """\n\nProvide the response as JSON in the following format:
-{
-    "class_name": str  # e.g. "sufficient_answer",
-    "justification": str
-}"""
+        system_message_content += "\n\nRespond as JSON: {\"class_name\": str, \"justification\": str}"
         messages = (
             ui_messages +
             [SystemMessage(system_message_content)]

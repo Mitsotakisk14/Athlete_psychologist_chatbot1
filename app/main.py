@@ -7,8 +7,7 @@ from fastapi.security import APIKeyHeader
 
 from app.chatbots.base import ChatMessage, Chatbot
 from app.chatbots.dummy import DummyChatbot
-from app.chatbots.psychotherapy.chatbot import get_psychotherapy_patient_chatbot_v1
-from app.chatbots.dating.chatbot import get_dating_partner_chatbot_v1
+from app.chatbots.athlete.chatbot import get_athlete_chatbot_v1
 from app.config import settings
 
 
@@ -32,13 +31,16 @@ def verify_api_key(api_key: str = Depends(api_key_header)) -> None:
         )
 
 
+_athlete_chatbot_v1 = get_athlete_chatbot_v1()
+
 chatbots: dict[str, Chatbot] = {
     "dummy_v1": DummyChatbot(
         expected_num_good_user_messages=3,
         max_num_bad_user_messages=2,
     ),
-    "psychotherapy_patient_chatbot_v1": get_psychotherapy_patient_chatbot_v1(),
-    "dating_partner_chatbot_v1": get_dating_partner_chatbot_v1(),
+    "athlete_chatbot_v1": _athlete_chatbot_v1,
+    # Deprecated alias (same instance); remove once all clients use athlete_chatbot_v1.
+    "dating_partner_chatbot_v1": _athlete_chatbot_v1,
 }
 
 

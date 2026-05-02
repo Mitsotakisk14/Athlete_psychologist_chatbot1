@@ -5,8 +5,7 @@ import requests  # type: ignore
 
 from app.main import MessageRequest
 
-
-chatbot_id = "dating_partner_chatbot_v1"
+chatbot_id = "athlete_chatbot_v1"
 chatbot_state: dict[str, Any] = {}
 messages: list[dict[str, str]] = []
 
