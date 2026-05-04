@@ -9,6 +9,8 @@ from app.chatbots.base import ChatMessage, Chatbot
 from app.chatbots.dummy import DummyChatbot
 from app.chatbots.athlete.chatbot import get_athlete_chatbot_v1
 from app.config import settings
+from fastapi.middleware.cors import CORSMiddleware
+
 
 
 app = FastAPI(
@@ -17,6 +19,18 @@ app = FastAPI(
 )
 
 api_key_header = APIKeyHeader(name="X-API-KEY", auto_error=True)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "https://id-preview--4bc527bb-de71-4581-a331-a5b173c10f5f.lovable.app",
+        "https://4bc527bb-de71-4581-a331-a5b173c10f5f.lovableproject.com",
+    ],
+    allow_credentials=False,
+    allow_methods=["POST", "OPTIONS"],
+    allow_headers=["Content-Type", "X-API-KEY"],
+)
 
 
 def verify_key(key_to_test: str, real_key: str | None) -> bool:
