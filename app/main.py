@@ -12,7 +12,6 @@ from app.config import settings
 from fastapi.middleware.cors import CORSMiddleware
 
 
-
 app = FastAPI(
     debug=settings.DEBUG,
     title=settings.PROJECT_NAME,
@@ -26,6 +25,7 @@ app.add_middleware(
         "http://localhost:5173",
         "https://id-preview--4bc527bb-de71-4581-a331-a5b173c10f5f.lovable.app",
         "https://4bc527bb-de71-4581-a331-a5b173c10f5f.lovableproject.com",
+        "https://athlete-chat-profile.lovable.app",
     ],
     allow_credentials=False,
     allow_methods=["POST", "OPTIONS"],
