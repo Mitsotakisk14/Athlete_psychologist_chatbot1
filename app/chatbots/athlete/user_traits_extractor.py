@@ -12,26 +12,24 @@ class UserTraitsExtractionLastSystemMessageGenerator:
         self.traits_metadata = traits_metadata
 
     def __call__(self):
-        message = """Output a JSON based on the user’s conversation with this chatbot about coach–athlete communication so far.
+        message = """Output a JSON based on the user’s conversation with this chatbot about coach–athlete scenarios so far.
 
 Follow this schema (not including fields when information is missing):
 {
-    "preferred_feedback_style": str,
-    "response_to_criticism": str,
-    "recovery_after_feedback": str,
-    "structure_vs_autonomy": str,
-    "motivation_triggers": str,
-    "demotivation_triggers": str,
-    "pressure_communication_preference": str,
-    "coach_trust_builders": str,
-    "communication_barriers": str,
-    "coach_best_practice_summary": str
+    "leadership_and_visibility_preference": str,
+    "conflict_and_trust_style": str,
+    "preparation_and_responsibility_style": str,
+    "emotional_response_to_pressure": str,
+    "openness_to_new_coaching_methods": str,
+    "tactical_reflection_and_learning_style": str
 }"""
         message += "\n\nExtraction instructions:"
         for trait_metadata in self.traits_metadata:
             message += f"\n- {trait_metadata.trait_name}: {trait_metadata.extraction_instructions}"
         message += (
             "\nDo not invent data—omit any field if you lack sufficient information."
+            "\nDo not include big_five_personality or any Big Five scores."
+            "\nDo not diagnose."
         )
         return message
 

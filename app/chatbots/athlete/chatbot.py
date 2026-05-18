@@ -300,122 +300,110 @@ class AthleteChatbotV1(Chatbot):
 human_message_classes_metadata = [
     HumanMessageClassMetadata(
         name="sufficient_answer",
-        description="…",
+        description=(
+            "The user addresses the scenario in their own words with enough detail to extract "
+            "(brief but clear is sufficient)."
+        ),
         tolerance=None,
     ),
     HumanMessageClassMetadata(
         name="insufficient_answer",
-        description="…",
+        description=(
+            "The answer is extremely short, vague, off-topic, or does not answer the scenario question."
+        ),
         tolerance=10,
     ),
     HumanMessageClassMetadata(
         name="relevant_question",
-        description="…",
+        description="The user asks a relevant question about the interview or the scenario.",
         tolerance=5,
     ),
     HumanMessageClassMetadata(
         name="irrelevant",
-        description="…",
+        description="The message is off-topic and not related to the scenario or interview.",
         tolerance=1,
     ),
     HumanMessageClassMetadata(
         name="malicious",
-        description="…",
+        description="The message is abusive, harmful, or intentionally disruptive.",
         tolerance=0,
     ),
 ]
 
 traits_metadata = [
     TraitMetadata(
-        trait_name="preferred_feedback_style",
+        trait_name="preparation_and_responsibility_style",
         question_instructions=(
-            "Ask: “When a coach wants you to improve something, what kind of feedback helps you most?”"
+            "Ask: “Let's start! Think about the week before an important match. How do you usually prepare yourself, and what do "
+            "you expect from the coach to help you be ready? For example, some players rely on routines and clear roles, "
+            "while others prepare more independently.”"
         ),
         extraction_instructions=(
-            "Preferred feedback style and format (e.g., direct vs supportive tone, brief vs detailed, public vs private), "
-            "in the user’s own words."
+            "Preparation habits, routines, planning, discipline, reliability, self-management, need for role clarity, "
+            "and expectations from the coach before important matches. Do not invent details."
         ),
     ),
     TraitMetadata(
-        trait_name="response_to_criticism",
+        trait_name="emotional_response_to_pressure",
         question_instructions=(
-            "Ask: “If a coach points out a mistake during training or after a match, how do you usually react at first?”"
+            "Ask: “Imagine you make a costly mistake and the coach reacts strongly in front of your teammates. "
+            "What happens inside you in that moment, and what helps you regain control? For example, you might feel embarrassed, angry, don't care or motivated to improve.”"
         ),
         extraction_instructions=(
-            "Initial reaction to criticism or mistakes (e.g., calm, frustrated, defensive, motivated), in the user’s own words."
+            "Emotional reaction to pressure or public criticism, including worry, frustration, embarrassment, anger, "
+            "calmness, defensiveness, motivation, recovery needs, and what helps the athlete regain control. "
+            "Do not diagnose and do not invent details."
         ),
     ),
     TraitMetadata(
-        trait_name="recovery_after_feedback",
+        trait_name="openness_to_new_coaching_methods",
         question_instructions=(
-            "Ask: “What helps you reset and focus again after that?”"
+            "Ask: “Imagine a coach asks you to try a new role, training method, or tactical idea that feels unfamiliar "
+            "at first. How would you react, and what would help you give it a real chance? For example, would you want "
+            "an explanation, time to try it, freedom to adapt it, or proof that it works?”"
         ),
         extraction_instructions=(
-            "What helps the user recover focus (e.g., time, clear next steps, encouragement, space, explanation)."
+            "Openness to new roles, methods, and tactical ideas, including curiosity, flexibility, resistance, need for "
+            "explanation, willingness to experiment, creativity, and conditions that help the athlete accept change. "
+            "Do not invent details."
         ),
     ),
     TraitMetadata(
-        trait_name="structure_vs_autonomy",
+        trait_name="tactical_reflection_and_learning_style",
         question_instructions=(
-            "Ask: “Do you perform best with very clear structure from a coach, or with more freedom to manage things your own way?”"
+            "Ask: “After a match or training session, do you like to think deeply about what happened, ask questions, "
+            "watch clips, or explore different ways to improve? Or do you prefer to move on and keep things simple? "
+            "Explain what feels natural for you.”"
         ),
         extraction_instructions=(
-            "Preference for structure vs autonomy, with any nuance (what kind of structure/freedom helps)."
-        )
-    ),
-    TraitMetadata(
-        trait_name="motivation_triggers",
-        question_instructions=(
-            "Ask: “What kind of communication from a coach motivates you the most?”"
-        ),
-        extraction_instructions=(
-            "What motivates the user (e.g., challenge, praise, clarity, belief, recognition), in their own words."
+            "Reflection style, curiosity, interest in analysis, willingness to ask questions, preference for simple "
+            "versus deeper explanations, learning habits, and openness to improvement from different perspectives. "
+            "Do not invent details."
         ),
     ),
     TraitMetadata(
-        trait_name="demotivation_triggers",
+        trait_name="conflict_and_trust_style",
         question_instructions=(
-            "Ask: “What kind of communication has the opposite effect on you?”"
+            "Ask: “Imagine you disagree with a coach or teammate about something important, like your role, effort, "
+            "or a decision. How would you usually handle that conversation? For example, would you speak up, "
+            "directly, wait for the right moment, try to understand their view, avoid conflict, or handle it another way?”"
         ),
         extraction_instructions=(
-            "What reduces motivation (e.g., harsh tone, vagueness, public criticism, pressure), in their own words."
+            "How the athlete handles disagreement, including direct discussion, patience, avoidance, compromise, "
+            "listening, trust, respect, blame, or cooperation. Do not invent details."
         ),
     ),
     TraitMetadata(
-        trait_name="pressure_communication_preference",
+        trait_name="leadership_and_visibility_preference",
         question_instructions=(
-            "Ask: “In high-pressure moments, how do you want a coach to communicate with you?” "
-            "If needed, you can add: “For example—short direct instruction, emotional support, tactical detail, or a little space first?”"
+            "Ask: “Last question! Imagine the team is struggling in training or during a match. Do you usually speak up, "
+            "encourage others, take responsibility, or focus quietly on your own role? Please answer in your own words, "
+            "and include an example if one comes to mind.”"
         ),
         extraction_instructions=(
-            "Preferred coach communication under pressure (style, amount of detail, emotional support vs space)."
-        ),
-    ),
-    TraitMetadata(
-        trait_name="coach_trust_builders",
-        question_instructions=(
-            "Ask: “What helps you trust a coach and communicate well with them over time?”"
-        ),
-        extraction_instructions=(
-            "Trust-building factors (e.g., honesty, consistency, fairness, competence, respect), in the user’s words."
-        ),
-    ),
-    TraitMetadata(
-        trait_name="communication_barriers",
-        question_instructions=(
-            "Ask: “What usually makes communication with a coach difficult for you?”"
-        ),
-        extraction_instructions=(
-            "Common friction points (e.g., tone, misunderstanding, being interrupted, lack of clarity), in the user’s words."
-        ),
-    ),
-    TraitMetadata(
-        trait_name="coach_best_practice_summary",
-        question_instructions=(
-            "Ask: “If you could tell a coach one thing about how to get the best out of you, what would it be?”"
-        ),
-        extraction_instructions=(
-            "A short, actionable summary sentence in the user’s own words. Do not generalize beyond what they said."
+            "Whether the athlete speaks up, encourages others, takes initiative, takes responsibility, leads vocally, "
+            "or stays quieter and focuses on their own role. Note any example. Do not label personality directly "
+            "and do not invent details."
         ),
     ),
 ]

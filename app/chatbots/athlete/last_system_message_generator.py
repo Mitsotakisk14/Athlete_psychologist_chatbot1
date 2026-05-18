@@ -21,9 +21,15 @@ class LastSystemMessageGenerator:
             assert last_human_message_class_metadata is not None
             last_human_message_class_name = last_human_message_class_metadata.name
             if last_human_message_class_name == "sufficient_answer":
-                message += "\nAcknowledge what they shared positively."
+                message += (
+                    "\nAcknowledge what they shared positively. "
+                    "Do not ask a follow-up—proceed to the next scenario question."
+                )
             elif last_human_message_class_name == "insufficient_answer":
-                message += "\nThe last answer was too brief—ask for a bit more detail gently."
+                message += (
+                    "\nThe last answer was extremely short, vague, or did not answer the question—"
+                    "ask one gentle clarifying follow-up for the same field only. Do not advance to the next field."
+                )
             elif last_human_message_class_name == "relevant_question":
                 pass
             elif last_human_message_class_name in ["irrelevant", "malicious"]:
