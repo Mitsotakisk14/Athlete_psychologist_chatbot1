@@ -7,9 +7,9 @@
 
 ---
 
-## Abstract (~250 words)
+## Abstract (~250 words) → `00_abstract.md`
 
-- [ ] [TODO: standalone summary — write last]
+- [x] Draft complete
 
 ---
 

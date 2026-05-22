@@ -51,7 +51,7 @@ Lexical (LIWC) features were not computed in the reported pipeline (Section E).
 
 ## D. BFI-2-S Questionnaire and Scoring
 
-The BFI-2-S comprises 30 statements rated from 1 (disagree strongly) to 5 (agree strongly) [CITE: bfi-2-s-manual-or-validation]. The web application collected one response per item; domain scores were computed in the frontend before export. Construct definitions and validation evidence are reviewed in Background (Section II.B); here only the operational scoring used in this study is described.
+The BFI-2-S comprises 30 statements rated from 1 (disagree strongly) to 5 (agree strongly) [5]. The web application collected one response per item; domain scores were computed in the frontend before export. Construct definitions and validation evidence are reviewed in Background (Section II.B); here only the operational scoring used in this study is described.
 
 **Reverse-keyed items.** Fifteen items are reverse-keyed in the manual. Before domain aggregation, those responses were transformed as \(s' = 6 - s\) on the 1–5 scale (equivalent to recoding 1↔5, 2↔4, keeping 3 fixed). Reverse-keyed item numbers: 1, 3, 7, 8, 10, 14, 17, 19, 20, 21, 24, 26, 27, 28, 30.
 
