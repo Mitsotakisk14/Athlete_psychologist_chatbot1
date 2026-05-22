@@ -209,3 +209,6 @@ __marimo__/
 # Thesis analysis (participant data and generated outputs)
 analysis/data/*.csv
 analysis/output/
+
+# Thesis figures copied from analysis (optional local copies)
+thesis/figures/*.png
