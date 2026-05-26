@@ -212,3 +212,6 @@ analysis/output/
 
 # Thesis figures copied from analysis (optional local copies)
 thesis/figures/*.png
+
+# Pandoc Word exports (regenerate with thesis/build.ps1)
+thesis/output/*.docx

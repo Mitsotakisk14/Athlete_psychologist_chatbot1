@@ -26,9 +26,24 @@ Table 1 summarises BFI-2-S domain means and standard deviations (self-report gro
 
 At the group level, mean differences between instruments were small for extraversion (LLM − BFI = −0.06) but larger for agreeableness (−0.37), conscientiousness (−0.61), negative emotionality (+0.39), and open-mindedness (+0.49). The LLM judge tended to rate open-mindedness higher and conscientiousness lower than participants’ self-reports on the BFI-2-S. These patterns indicate systematic scale-level differences between a questionnaire and a transcript-based judge; they do not, by themselves, establish whether participant rankings align across instruments. Rank alignment was evaluated with correlation analyses in Section C.
 
+<!-- ◆ NEW · Table 1b + comparison paragraph for long-transcript subgroup (descriptive companion to Table 3). -->
+To check whether longer user responses reduce the mean-level gap between the two instruments, the same descriptive statistics were computed on the post-hoc subgroup with more than 100 user words (n = 7 of 15). These seven participants are the same long-transcript cases used for the Spearman estimates in Table 3, so Table 1b is the descriptive companion to Table 3. BFI scores remain continuous domain means on a 1–5 scale, and LLM judge scores remain integer 1–5 ratings averaged over three independent transcript-only runs per participant.
+
+**Table 1b.** Descriptive statistics for BFI-2-S and transcript-only LLM judge domain scores in the post-hoc subgroup with user word count > 100 (n = 7).
+
+| Domain | BFI M (SD) | LLM judge M (SD) | LLM − BFI |
+|--------|------------|------------------|-----------|
+| Extraversion | 3.43 (0.53) | 3.29 (0.76) | −0.14 |
+| Agreeableness | 3.98 (0.24) | 3.57 (0.53) | −0.40 |
+| Conscientiousness | 3.55 (0.54) | 3.14 (0.69) | −0.41 |
+| Negative emotionality | 2.52 (0.66) | 3.14 (0.90) | +0.62 |
+| Open-mindedness | 3.55 (0.49) | 4.14 (0.69) | +0.60 |
+
+The directions of the mean differences are preserved when the analysis is restricted to the long-transcript subgroup: the LLM judge still scores conscientiousness and agreeableness slightly below BFI-2-S and negative emotionality and open-mindedness slightly above it. The size of the gap, however, changes. For conscientiousness the mean gap narrows clearly (LLM − BFI moves from −0.61 at N = 15 to −0.41 at n = 7), and for extraversion the absolute gap remains small in both samples (−0.06 vs −0.14, within typical LLM rating noise). For negative emotionality and open-mindedness the gap grows (+0.39 → +0.62 and +0.49 → +0.60), suggesting the LLM judge over-rates these traits even more when it has more text to read. Variability tells a similar story: the LLM SDs remain larger than the BFI SDs in every domain (ratios 1.27–2.19), so the judge is still spread wider than self-report rather than narrower. Overall, the longer-transcript subgroup is *partly* promising — the conscientiousness misalignment improves and the matched correlation for open-mindedness rises to ρ = .76 in Table 3 — but mean-level deviations do not collapse uniformly, and with only n = 7 these shifts are descriptive rather than evidence that the chatbot becomes substantially more accurate as user word count grows.
+
 ## C. LLM Judgment and BFI-2-S Correlations
 
-Matched-domain associations were computed between each participant’s BFI-2-S domain mean and the corresponding LLM judge domain score (e.g., BFI extraversion vs. LLM extraversion). Table 2 reports Spearman ρ and Pearson r for the main sample (N = 15). Figure 2 shows BFI-2-S scores on the horizontal axis and LLM judge scores on the vertical axis for each domain. Figure 3 displays the Spearman coefficients in bar form.
+Matched-domain associations were computed between each participant’s BFI-2-S domain mean and the corresponding LLM judge domain score (e.g., BFI extraversion vs. LLM extraversion). Table 2 reports Spearman ρ and Pearson r for the main sample (N = 15). **Figure 4** shows BFI-2-S scores on the horizontal axis and LLM judge scores on the vertical axis for each domain. **Figure 5** displays the Spearman coefficients in bar form.
 
 **Table 2.** Matched-domain correlations between BFI-2-S and transcript-only LLM judge scores (N = 15).
 
@@ -48,7 +63,7 @@ In summary, under the main N = 15 analysis, offline LLM judgments from chat tran
 
 ## D. Exploratory Subgroup and Secondary Analyses
 
-Because many transcripts were short (Section A), a post-hoc subgroup analysis was run on participants with more than 100 user words (n = 7; eight excluded). The cutoff was chosen after inspecting the word-count distribution, not pre-registered. Table 3 reports matched-domain Spearman correlations for this subgroup. Figure 5 shows the corresponding scatter plots.
+Because many transcripts were short (Section A), a post-hoc subgroup analysis was run on participants with more than 100 user words (n = 7; eight excluded). The cutoff was chosen after inspecting the word-count distribution, not pre-registered. Table 3 reports matched-domain Spearman correlations for this subgroup. **Figure 7** shows the corresponding scatter plots.
 
 **Table 3.** Matched-domain Spearman correlations for participants with user word count > 100 (n = 7).
 
@@ -62,4 +77,4 @@ Because many transcripts were short (Section A), a post-hoc subgroup analysis wa
 
 Open-mindedness showed the largest coefficient (ρ = .76, p = .05); Pearson r for the same pair was .72 (p = .07). Other domains remained weak and non-significant, including a null Spearman estimate for conscientiousness (ρ = .00). With only seven participants, these estimates are unstable and should not replace the main N = 15 findings in Section C.
 
-As a secondary check, Kendall τ was computed for all BFI domain × LLM judge domain pairings (cross-trait matrix, N = 15). Figure 4 summarises this matrix. Off-diagonal cells indicate whether language judged as one trait co-varied with self-report on another; the matched-domain diagonal corresponds to Table 2. Cross-trait patterns were not interpreted as confirmatory evidence given the small sample and multiple implicit comparisons.
+As a secondary check, Kendall τ was computed for all BFI domain × LLM judge domain pairings (cross-trait matrix, N = 15). **Figure 6** summarises this matrix. Off-diagonal cells indicate whether language judged as one trait co-varied with self-report on another; the matched-domain diagonal corresponds to Table 2. Cross-trait patterns were not interpreted as confirmatory evidence given the small sample and multiple implicit comparisons.

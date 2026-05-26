@@ -1,9 +1,25 @@
 # Chat-Based Communication Profiling for Football Coaching Support
-## Appended paper — full draft text (for literature / Background expansion)
+## Appended paper — full text
+**Author:** Dimitrios Katsoridas · **References:** [1]–[15] in thesis/REFERENCES.md
+---
+
+# Abstract (appended article)
+
+
+Coach–athlete communication influences how football players interpret feedback and handle pressure, yet academies often lack lightweight tools to capture how athletes describe communication preferences in realistic situations. This study tests whether a short, structured chatbot interview can collect usable language from players and whether offline large language model (LLM) judgments of Big Five domains from transcripts show descriptive alignment with the Big Five Inventory–2 Short Form (BFI-2-S).
+
+Fifteen athletes (twelve amateur, three semi-professional) completed informed consent, the BFI-2-S, and a six-scenario mobile chat about preparation, pressure, openness to new methods, reflection, conflict, and leadership. The live system extracted six coaching-oriented communication summaries; Big Five scoring was performed only in a separate offline step using GPT-4o on transcript text, without access to questionnaire answers. Matched-domain Spearman and Pearson correlations were computed (N = 15); a post-hoc subgroup analysis included participants with more than 100 user words (n = 7).
+
+All complete cases yielded sufficient user text for analysis (40–200 words; M = 107). Matched-domain correlations were weak and non-significant (largest Spearman ρ = .24 for open-mindedness). Group means differed systematically between instruments. In the exploratory subgroup, open-mindedness showed a larger coefficient (ρ = .76, p = .05) but estimates were unstable.
+
+The chat protocol and web stack are feasible under real recruitment, but this sample does not support using the offline LLM judge as a validated substitute for BFI-2-S. The design is exploratory and non-clinical; coaching use should focus on structured communication reflection, not selection or diagnosis.
+
+**Keywords:** Coach–athlete communication, football, chatbot, Big Five, BFI-2-S, natural language processing, large language models, communication profiling
 
 ---
 
 # I. Introduction
+
 
 Coach–athlete communication shapes how football players interpret feedback, handle pressure, and stay engaged in training and competition [1]. In academy and semi-professional environments, coaches often lack a lightweight, structured way to learn how individual athletes prefer to communicate—while sport psychology services remain limited in time and access. Digital tools that collect natural language in short, sport-specific interviews could support reflection and coaching conversations without replacing qualified practitioners or formal assessment.
 
@@ -27,6 +43,7 @@ The remainder of the paper is organised as follows. Section II reviews coach–a
 ---
 
 # II. Background
+
 
 ## A. Coach–Athlete Communication in Football
 
@@ -56,39 +73,44 @@ This comparison is important because it clarifies what the present thesis does a
 
 # III. Materials and Methods
 
+
 ## A. Study Design and Participants
 
-The study used a within-participants exploratory design. Each participant completed the BFI-2-S and the chatbot interview in one session; offline analysis then compared transcript-only LLM judgments with BFI domain scores. The aim was feasibility and descriptive alignment, not confirmatory hypothesis testing or clinical classification.
+This was a within-participants exploratory pilot. Each athlete completed the BFI-2-S and the chatbot interview in one session; a separate offline step then compared transcript-only LLM Big Five judgments with BFI domain scores. The goal was feasibility and descriptive alignment—not confirmatory validation or clinical classification.
 
-**Ethics and regulatory framing.** The project was conducted as a master’s thesis at KTH Royal Institute of Technology. It involved no medical intervention, no physiological measurement, no minors, and no processing of special categories of personal data under Article 9 GDPR. It therefore did not require review by the Swedish Ethical Review Authority (Etikprövningsmyndigheten). The study was handled under KTH’s internal guidelines for low-risk observational student research and registered with the thesis supervisor as the data controller of record. Processing followed GDPR principles (lawfulness, data minimisation, purpose limitation, storage limitation, and participant control). The lawful basis was explicit consent (Art. 6(1)(a) GDPR), obtained before any data were stored.
+**Ethics and consent.** The study followed KTH guidelines for low-risk observational student research (no Etikprövningsmyndigheten review; no minors; GDPR Art. 6(1)(a) consent). Participants saw a plain-language consent screen before any data were stored: purpose, data types (BFI-2-S, chat text, optional demographics), EU storage, 60-day retention after thesis submission, researcher-only access, and withdrawal by email. The interview could not start until the consent box was ticked. Because several scenarios ask about coach–athlete friction, consent and the chatbot opening both stated that raw answers would not be shared with coaches.
 
-**Consent.** Participants entered through a landing page that routed to a consent screen before any collection. The screen used plain language and stated: (i) study purpose; (ii) data collected—BFI-2-S responses, verbatim chat text, and context fields (sport, age range, competitive level, optional team name); (iii) storage on EU-based servers (Lovable Cloud); (iv) retention (deletion within 60 days of thesis submission); (v) access limited to the researcher; and (vi) withdrawal via direct email without justification. No legal name was required; an optional email at the end was only for participants who requested a follow-up summary. The “Start interview” control stayed disabled until the consent checkbox was ticked, so sessions could not start without affirmative consent.
+**Recruitment and sample.** Outreach used coach-mediated links (Umeå FC, AIK FC, AEK FC) and peer sharing (Sweden and Greece). Stored records were anonymous; channels were known only at recruitment level. Inclusion: age 18+, team sport, English, able to complete the session. Competitive level was recorded for description, not as a filter.
 
-Because several chat scenarios invite reflection on coach–athlete communication, the consent screen and the chatbot opening turn stated that raw responses would not be shared with coaches and that any aggregated insights would not be attributable to individuals. This was included to reduce reluctance to describe friction or preferences honestly.
+Platform analytics recorded 138 opened sessions (76 Sweden, 43 Greece; 125 on mobile). **N = 15** sessions met the analysis rule: complete BFI-2-S, full transcript, and exported backend trait summaries (twelve amateur, three semi-professional athletes). Sections F–G describe how those 15 cases were analysed.
 
-**Recruitment and inclusion.** Recruitment was non-anonymous at the channel level but anonymous in stored records: the researcher knew which outreach channel had been used, but database rows were not linkable to named individuals. Two channels were used: (1) coach-mediated—coaches at participating clubs introduced the study and shared the link in team channels; and (2) peer-mediated—direct outreach to players known to the researcher, some of whom forwarded the link to teammates. Participating clubs included Umeå FC and AIK FC (Sweden), AEK FC (Greece), and a small number of former university-league players in both countries. Platform analytics reflected this spread (e.g., many sessions on mobile devices via social or messaging links).
+## B. Web Application and Study Procedure
 
-Inclusion criteria were permissive for the pilot: age 18+, currently or recently active in team sport, able to complete consent and the study in English. Competitive level was recorded for post-hoc description rather than as a gate. Exclusion was practical (non-consent, incomplete session) rather than trait-based.
+Data collection used the Field Echo web app (Lovable/React; `athlete-chat-profile.lovable.app`). The session order was fixed so every participant saw the same steps: consent and context fields, BFI-2-S, then the six-prompt chatbot interview.
 
-**Analysis sample.** A larger number of sessions were opened in the web app (138 in platform analytics: 76 from Sweden, 43 from Greece, 125 on mobile). The statistical analysis used **N = 15** sessions that included complete BFI-2-S scores, full chat transcripts, and exported backend trait summaries—the completeness criterion for the correlation pipeline described in Sections F–G. Among these 15, twelve were amateur and three semi-professional athletes.
+**Figure 1.** Participant flow from landing page to export (composite overview; step-by-step mobile screenshots in Appendix C).
 
-## B. Web Application, Procedure, and Programming Environment
+*[Insert Figure 1 here in Word.]*
 
-**Study procedure.** Data collection used the Field Echo web application (React/Lovable frontend; `athlete-chat-profile.lovable.app`). The flow was linear: informed consent and demographics, BFI-2-S, then the chatbot interview. Figure 1 (Methods) summarises this participant journey in one screen; full mobile UI screenshots for each step are in **Appendix C**. Completed session records—transcript, BFI domain scores, and six backend communication fields—were exported to CSV for offline analysis (`analysis/data/sessions.csv`). Questionnaire scores were not sent to the chat API.
+Figure 1 shows the linear path through the study. The BFI-2-S always came before the chat, and questionnaire answers were not sent to the live chat API—so the chatbot could not “know” self-report scores during the interview. After completion, each session was exported (transcript, BFI domain means, six communication summaries) to `analysis/data/sessions.csv` for offline work described in Sections F–G.
 
-During the live interview, the frontend called an Azure-hosted FastAPI service (`athlete-chatbot`) with an API key. The backend ran `AthleteChatbotV1` (GPT-4o via LangChain). Typical sessions produced approximately four to seven user messages across six scenario prompts (Section C).
+During chat, the phone browser called an Azure FastAPI backend (`athlete-chatbot`, GPT-4o via LangChain). Athletes typically wrote four to seven user messages across the six scenarios (Section C). Most invites were opened on mobile via social or team messaging links.
 
-**Programming environment.** Development used Visual Studio Code on Windows. The live chatbot service runs in a Python virtual environment (`env/`) with FastAPI, Uvicorn, LangChain, and `langchain-openai` (pinned in `requirements.txt` at the repository root). Offline analysis uses a separate environment and dependency set (`analysis/requirements-analysis.txt`) so thesis statistics do not share package versions with the production API.
-
-Analysis was implemented in Python 3 with: `openai` (GPT-4o judge calls), `python-dotenv` (API keys from `.env`), `numpy` and `scipy` (correlations and bootstrap resampling), and `matplotlib` (figures). Scripts live under `analysis/`: `run_llm_inference.py` orchestrates judging and correlation; `judge_big_five.py`, `correlate_bfi.py`, `correlate_subgroup.py`, and `export_thesis_supplements.py` implement the steps in Sections F–G. Outputs are written to `analysis/output/` (figures, JSON reports, `judgments.jsonl`). Installed analysis packages can be reproduced with `pip install -r analysis/requirements-analysis.txt`.
+**Implementation note.** The live service and offline analysis scripts are in the project repository (`requirements.txt` and `analysis/requirements-analysis.txt`). Package versions and script names are documented there for reproducibility; they are not listed in full here so the method narrative stays readable.
 
 ## C. Chatbot Interview Design
 
-The interview was developed in iterative pilots: an early coach-facing profile with overlapping feedback/trust questions was narrowed to six scenario-based prompts, each mapped mainly to one BFI-2-S domain (Table 4). Questions use hypothetical football situations rather than direct trait labels (e.g., “Are you organized?”) to reduce overlap with the self-report instrument and to elicit natural language for later text analysis.
+The interview was refined in pilots: an early coach-profile with overlapping feedback questions was replaced by **six football scenarios**, each aimed mainly at one BFI-2-S domain (Table 4). Prompts describe situations (preparation before a match, public criticism, disagreement with a coach) rather than trait labels such as “Are you organized?” That reduces overlap with the questionnaire and encourages natural language.
 
-During chat, the LLM acted as a structured interviewer and field extractor, not as a Big Five scorer. After each user message, the backend classified the message, applied content moderation when needed, extracted six communication-oriented fields (`user_traits`), and selected the next scripted scenario until all fields were populated. A process-block diagram is provided in **Appendix B** (moderation and first-message branches omitted for clarity).
+**Runtime behaviour.** The LLM was a structured interviewer, not a live Big Five scorer. After each user reply the backend classified the message, moderated if needed, extracted one communication field, and moved to the next scenario until all six fields were filled. Figure 2 summarises this process-block chain (moderation and first-message branches omitted for clarity; full diagram in Appendix B).
 
-**Table 4.** Chatbot scenarios, backend field names, and primary BFI-2-S domain targets.
+**Figure 2.** Simplified `AthleteChatbotV1` process blocks: classify → moderate (if needed) → extract field → check completion → next question. Source: `backend_process_blocks.png`.
+
+*[Insert Figure 2 here in Word.]*
+
+Figure 2 explains why each chat turn produces structured summaries (`user_traits`) while Big Five scoring waits until the offline judge (Section F). The athlete never sees domain scores during the chat.
+
+**Table 4.** Six chatbot scenarios, backend field names, and primary BFI-2-S design targets.
 
 | # | Theme (summary) | Backend field | Primary domain |
 |---|-----------------|---------------|----------------|
@@ -99,19 +121,21 @@ During chat, the LLM acted as a structured interviewer and field extractor, not 
 | 5 | Disagreement with coach or teammate | `conflict_and_trust_style` | Agreeableness |
 | 6 | Team struggling—speak up vs. quiet focus | `leadership_and_visibility_preference` | Extraversion |
 
-Verbatim participant-facing wording for all six prompts is given in **Appendix A**. Light example phrases in some prompts (e.g., wanting an explanation before trying a new method) were included to reduce very short answers, not to force multiple-choice responses.
-
-Lexical (LIWC) features were not computed in the reported pipeline (Section E).
+Table 4 is a **design map**, not a claim that the chatbot measured Big Five traits in real time. Domains 3 and 4 both target open-mindedness because one scenario alone did not elicit enough reflection-style language in pilots. Scenario 2 elicits pressure and recovery wording; scenario 5 elicits conflict and trust wording. Exact participant-facing text for all six prompts is in **Appendix A**. Some prompts include short example phrases (e.g., ways to try a new method) to reduce one-word answers without forcing a multiple-choice format.
 
 ## D. BFI-2-S Questionnaire and Scoring
 
-The BFI-2-S comprises 30 statements rated from 1 (disagree strongly) to 5 (agree strongly) [5]. The web application collected one response per item; domain scores were computed in the frontend before export. Construct definitions and validation evidence are reviewed in Background (Section II.B); here only the operational scoring used in this study is described.
+The BFI-2-S has 30 items on a 1–5 agreement scale [5]. The web app stored one rating per item; domain scores were computed before export. Validation literature is in Background (Section II.B); here we only describe scoring used in this study.
 
-**Reverse-keyed items.** Fifteen items are reverse-keyed in the manual. Before domain aggregation, those responses were transformed as s' = 6 - s on the 1–5 scale (equivalent to recoding 1↔5, 2↔4, keeping 3 fixed). Reverse-keyed item numbers: 1, 3, 7, 8, 10, 14, 17, 19, 20, 21, 24, 26, 27, 28, 30.
+**Reverse-keyed items.** Fifteen items are reverse-keyed and recoded as \(s' = 6 - s\) before averaging. Item numbers: 1, 3, 7, 8, 10, 14, 17, 19, 20, 21, 24, 26, 27, 28, 30.
 
-**Domain assignment and formula.** Each of the five domains is the arithmetic mean of six items after reversal: BFI_d = (1/6) × sum of s' over items in domain d. Table 5 lists item membership (R = reverse-keyed before averaging).
+**Domain means.** Each domain is the mean of six items after reversal:
 
-**Table 5.** BFI-2-S domain item sets (item numbers).
+\[
+\text{BFI}_d = \frac{1}{6}\sum_{i \in I_d} s_i'
+\]
+
+**Table 5.** BFI-2-S item sets per domain (R = reverse-keyed before averaging).
 
 | Domain | Items |
 |--------|-------|
@@ -121,41 +145,52 @@ The BFI-2-S comprises 30 statements rated from 1 (disagree strongly) to 5 (agree
 | Negative emotionality | 4, 9, 14R, 19R, 24R, 29 |
 | Open-mindedness | 5, 10R, 15, 20R, 25, 30R |
 
-Exported session data store these five continuous domain means as `bfi_scores` (JSON). They were used only in offline correlation analysis (Section G), never as input to the live chatbot or the transcript-only judge.
+Table 5 defines the five continuous domain means stored as `bfi_scores` in the export. Those values were used only in offline correlation (Section G). They were never passed into the live chatbot or the transcript-only judge.
 
 ## E. Transcript Metrics
 
-For each session, user-authored words in the chat transcript were counted (assistant and system text excluded) to describe response volume. This metric was used descriptively in Results and to define the exploratory subgroup with more than 100 user words. No LIWC or other dictionary-based lexical features were computed for the main reported analyses.
+User word count was the number of words in athlete messages only (assistant/system text excluded). This described how much language each participant contributed (Results, Section A) and defined the exploratory subgroup with more than 100 words (Section G). LIWC or other dictionary features were not computed—the transcripts were too short for that approach in this pilot.
 
 ## F. Offline LLM Judge (Transcript-Only)
 
-Big Five estimates for validation were produced only in offline analysis (`analysis/judge_big_five.py`). Inputs were restricted to the chat transcript: athlete `user` messages were formatted with scenario labels; assistant prompts and any `bfi_scores` or `user_traits` fields were excluded by code path and system-prompt rules.
+Big Five scores for **research comparison** were created only after data collection (`analysis/judge_big_five.py`). The judge saw athlete transcript text with scenario labels. It did **not** receive BFI scores, BFI item answers, or live `user_traits` summaries—by code and by prompt design.
 
-**Model and call settings.** Each judgment used the OpenAI Chat Completions API with model `gpt-4o`, `temperature = 0.3`, and `response_format` set to JSON. The system prompt defines five domains, a 1–5 rubric (1 = very low trait evidence in text, 5 = very high), trait-specific guidance, and instructions to return low confidence and score 3 when evidence is weak.
+**Model settings.** OpenAI Chat Completions, model `gpt-4o`, temperature 0.3, JSON output. The system prompt lists five domains, a 1–5 rubric (1 = very low trait evidence in the athlete’s words, 5 = very high), and instructions to return score 3 with low confidence when evidence is thin.
 
-**Per-run output schema.** Each API call returned one JSON object with key `llm_big_five_judgment`. For every domain d: score (integer 1–5), confidence (low / medium / high), evidence (string quote or paraphrase from the athlete).
+**Table 6.** JSON fields returned per domain on each judge run.
 
-**Aggregation across runs.** For each participant, n_runs = 3 independent completions were executed. Let s_{d,r} be the integer score for domain d in run r. The stored score was: mean s_d = average of s_{d,r}, then LLM_d = round(clip(mean, 1, 5)). Confidence for the aggregated record was the minimum across runs (conservative). Evidence text was taken from the run whose s_{d,r} was closest to the mean. The raw mean was also logged as `score_mean_raw` for auditing.
+| Field | Type | Meaning |
+|-------|------|---------|
+| `score` | integer 1–5 | Exploratory trait level inferred from athlete wording |
+| `confidence` | low / medium / high | Judge certainty for that domain |
+| `evidence` | string | Brief quote or paraphrase from the athlete |
 
-Records were appended to `analysis/output/judgments.jsonl` (one line per session, BFI scores attached only for correlation, not shown to the judge). This step is exploratory machine judgment for comparison with self-report, not clinical diagnosis.
+Table 6 defines one run. Each participant was judged **three times**; domain scores were averaged and rounded to an integer 1–5. Confidence for the stored record was the **minimum** across runs (conservative). Evidence text came from the run closest to the mean score. This is exploratory machine judgment for correlation with self-report, not diagnosis.
+
+Aggregated records were saved in `analysis/output/judgments.jsonl` (BFI scores attached only after judging, for correlation scripts).
 
 ## G. Statistical Analysis
 
-All inferential statistics were computed in Python (`scipy.stats`) on the N = 15 complete-case judgments. For each Big Five domain d, let x_i = BFI_{d,i} and y_i = LLM_{d,i} for participant i.
+Figure 3 shows how exported sessions moved through the offline analysis path. Numerical results in Section IV come from this pipeline.
 
-**Matched-domain correlations (primary).** Main outcomes were Spearman’s rank correlation ρ_d and Pearson’s product-moment correlation r_d between x and y on the same domain. Spearman assesses monotonic rank agreement; Pearson assesses linear agreement. Two-tailed p-values are reported descriptively; no multiple-comparison correction was applied (exploratory pilot).
+**Figure 3.** Offline analysis pipeline: `sessions.csv` → transcript-only judge (3 runs) → matched-domain correlations and figures.
 
-**Bootstrap confidence intervals.** For each domain, 95% percentile bootstrap CIs for ρ_d and r_d were estimated with 5,000 resamples (sampling participants with replacement, fixed seed for reproducibility). Resamples with fewer than three unique pairs were skipped; if fewer than 100 successful bootstrap statistics were obtained, CIs were left undefined (`export_thesis_supplements.py`).
+*[Insert Figure 3 here in Word — or use a simple flowchart: Export → Judge → Correlate.]*
 
-**Cross-trait matrix (secondary).** Kendall’s τ was computed for every BFI domain × LLM domain pair (25 cells, N = 15) to visualise off-diagonal patterns (Figure 4). This is supplementary to the matched-domain analysis in Results (Section C).
+Figure 3 separates **data collection** (Figure 1) from **validation analysis**. All inferential statistics used the N = 15 complete-case file. For each domain \(d\), participant \(i\) has BFI mean \(x_i\) and LLM judge score \(y_i\).
 
-**Post-hoc subgroup.** After inspecting user word counts (Section E), matched-domain Spearman correlations were repeated for participants with more than 100 user words (n = 7). The rule was not pre-registered.
+**Primary analysis.** Matched-domain Spearman \(\rho\) and Pearson \(r\) between \(x\) and \(y\) on the same trait (e.g., BFI open-mindedness vs. LLM open-mindedness). Two-tailed p-values are descriptive; no multiple-comparison correction (exploratory pilot).
 
-**Pipeline.** `run_llm_inference.py` loads `sessions.csv`, runs the judge when needed, calls `correlate_bfi.py` for matched-domain tables, and generates scatter plots. `correlate_subgroup.py` applies the word-count filter. `export_thesis_supplements.py` adds descriptives, bootstrap CIs, bar charts, and Kendall heatmaps. Numerical outputs cited in Results are from `analysis/output/`.
+**Secondary analysis.** Bootstrap 95% CIs for \(\rho\) and \(r\) (5,000 resamples, fixed seed). Kendall \(\tau\) for all BFI × LLM domain pairs (25 cells)—visualised in Results as Figure 6.
+
+**Post-hoc subgroup.** After viewing word-count distributions, Spearman correlations were repeated for participants with more than 100 user words (n = 7); not pre-registered.
+
+Scripts: `run_llm_inference.py`, `correlate_bfi.py`, `correlate_subgroup.py`, `export_thesis_supplements.py`. Outputs: `analysis/output/` (tables, Figures 4–7 in Results).
 
 ---
 
 # IV. Results
+
 
 ## A. Participant and Completion Summary
 
@@ -183,7 +218,7 @@ At the group level, mean differences between instruments were small for extraver
 
 ## C. LLM Judgment and BFI-2-S Correlations
 
-Matched-domain associations were computed between each participant’s BFI-2-S domain mean and the corresponding LLM judge domain score (e.g., BFI extraversion vs. LLM extraversion). Table 2 reports Spearman ρ and Pearson r for the main sample (N = 15). Figure 2 shows BFI-2-S scores on the horizontal axis and LLM judge scores on the vertical axis for each domain. Figure 3 displays the Spearman coefficients in bar form.
+Matched-domain associations were computed between each participant’s BFI-2-S domain mean and the corresponding LLM judge domain score (e.g., BFI extraversion vs. LLM extraversion). Table 2 reports Spearman ρ and Pearson r for the main sample (N = 15). **Figure 4** shows BFI-2-S scores on the horizontal axis and LLM judge scores on the vertical axis for each domain. **Figure 5** displays the Spearman coefficients in bar form.
 
 **Table 2.** Matched-domain correlations between BFI-2-S and transcript-only LLM judge scores (N = 15).
 
@@ -203,7 +238,7 @@ In summary, under the main N = 15 analysis, offline LLM judgments from chat tran
 
 ## D. Exploratory Subgroup and Secondary Analyses
 
-Because many transcripts were short (Section A), a post-hoc subgroup analysis was run on participants with more than 100 user words (n = 7; eight excluded). The cutoff was chosen after inspecting the word-count distribution, not pre-registered. Table 3 reports matched-domain Spearman correlations for this subgroup. Figure 5 shows the corresponding scatter plots.
+Because many transcripts were short (Section A), a post-hoc subgroup analysis was run on participants with more than 100 user words (n = 7; eight excluded). The cutoff was chosen after inspecting the word-count distribution, not pre-registered. Table 3 reports matched-domain Spearman correlations for this subgroup. **Figure 7** shows the corresponding scatter plots.
 
 **Table 3.** Matched-domain Spearman correlations for participants with user word count > 100 (n = 7).
 
@@ -217,11 +252,12 @@ Because many transcripts were short (Section A), a post-hoc subgroup analysis wa
 
 Open-mindedness showed the largest coefficient (ρ = .76, p = .05); Pearson r for the same pair was .72 (p = .07). Other domains remained weak and non-significant, including a null Spearman estimate for conscientiousness (ρ = .00). With only seven participants, these estimates are unstable and should not replace the main N = 15 findings in Section C.
 
-As a secondary check, Kendall τ was computed for all BFI domain × LLM judge domain pairings (cross-trait matrix, N = 15). Figure 4 summarises this matrix. Off-diagonal cells indicate whether language judged as one trait co-varied with self-report on another; the matched-domain diagonal corresponds to Table 2. Cross-trait patterns were not interpreted as confirmatory evidence given the small sample and multiple implicit comparisons.
+As a secondary check, Kendall τ was computed for all BFI domain × LLM judge domain pairings (cross-trait matrix, N = 15). **Figure 6** summarises this matrix. Off-diagonal cells indicate whether language judged as one trait co-varied with self-report on another; the matched-domain diagonal corresponds to Table 2. Cross-trait patterns were not interpreted as confirmatory evidence given the small sample and multiple implicit comparisons.
 
 ---
 
 # V. Discussion
+
 
 ## A. Interpretation of Findings
 
@@ -255,6 +291,7 @@ The study was positioned as low-risk observational research with explicit GDPR c
 
 # VI. Conclusion
 
+
 This thesis examined whether a short, football-oriented chatbot interview can collect usable language from athletes and whether offline LLM judgments of Big Five domains from those transcripts align with BFI-2-S self-report in an exploratory pilot (N = 15 complete sessions).
 
 The chat protocol and web stack proved feasible under real recruitment: every analysed case yielded enough user text for transcript-only judging, and the six-scenario design was deliverable on mobile after consent and the BFI-2-S. Substantial funnel attrition (many sessions started, few complete exports) shows that shortening and clarifying the participant journey remains important before any wider rollout.
@@ -268,6 +305,7 @@ Further work should increase sample size and response depth, add coach feedback 
 ---
 
 # Appendices
+
 
 ## Appendix A — Verbatim chatbot interview prompts
 
@@ -297,10 +335,24 @@ Imagine you disagree with a coach or teammate about something important, like yo
 
 Last question! Imagine the team is struggling in training or during a match. Do you usually speak up, encourage others, take responsibility, or focus quietly on your own role? Please answer in your own words, and include an example if one comes to mind.
 
+---
+
 ## Appendix B — Backend process-block diagram
 
-Figure B.1 shows the main AthleteChatbotV1 process-block chain (classify user message → moderate if needed → extract six user_traits → completion check → next scenario question). The first-message branch and moderation short-circuit are omitted for clarity. Source: app/chatbots/athlete/chatbot.py; image file: backend_process_blocks.png.
+Figure B.1 shows the main `AthleteChatbotV1` process-block chain (classify user message → moderate if needed → extract six `user_traits` → completion check → next scenario question). The first-message branch and moderation short-circuit are omitted for clarity. Source: `app/chatbots/athlete/chatbot.py`; image file: `backend_process_blocks.png` (or architecture export used in the thesis figures folder).
+
+*[Insert Figure B.1 here in Word.]*
+
+---
 
 ## Appendix C — Web application screenshots
 
-Five screenshots document the participant-facing UI (mobile layout): (C.1) consent screen, (C.2) demographics/context fields, (C.3) BFI-2-S questionnaire, (C.4) chatbot interview, (C.5) completion or export step. They are placed in the appendix so the main text stays within word limits; Methods (Section B) refers to Figure 1 for a single overview of the flow.
+Five screenshots document the participant-facing UI (mobile layout): (C.1) consent screen, (C.2) demographics/context fields, (C.3) BFI-2-S questionnaire, (C.4) chatbot interview, (C.5) completion or export step. They are placed in the appendix so the main text stays within word limits; Methods (Section III.B) uses **Figure 1** as a single overview of the flow.
+
+*[Insert Figures C.1–C.5 here in Word, in order, with short captions.]*
+
+---
+
+## References
+
+See thesis/REFERENCES.md [1]–[15].

@@ -1,34 +1,5 @@
 # Chapter 1 — Introduction
 
-<!-- Target: ~600 words -->
+<!-- Target: ~250 words · single narrative block, same style as the wrapper template -->
 
-## 1.1 Context and motivation
-
-Effective coach–athlete communication supports how football players interpret feedback, respond to criticism, and stay engaged in training and competition. In many academy and semi-professional environments, coaches want more insight into individual communication preferences, while access to sport psychologists or long formal profiling remains limited. Standard personality questionnaires such as the Big Five Inventory–2 Short Form (BFI-2-S) provide reliable self-report benchmarks, but they do not capture how athletes describe behaviour in realistic football situations. At the same time, evidence from language and computing research suggests that text can carry psychologically meaningful signals, and recent chatbot studies compare machine-inferred traits with established questionnaires in larger samples.
-
-## 1.2 Problem and gap
-
-It remains unclear whether a short, mobile-friendly chatbot interview can collect usable communication-relevant language from football players in applied recruitment settings, and whether offline large language model (LLM) judgments from those transcripts align with BFI-2-S domain scores in a small pilot. Prior chatbot personality work typically uses larger samples and general populations; football-specific scenarios, short user responses, and separation between live coaching summaries and research-only Big Five judging are under-explored in this form.
-
-## 1.3 Aim and research questions
-
-**Aim:** To design and evaluate an exploratory feasibility pilot that combines BFI-2-S self-report with a structured football chatbot interview and tests transcript-only LLM Big Five judgments against questionnaire domain scores—without claiming clinical diagnosis, talent selection, or replacement of qualified practitioners.
-
-**Research questions:**
-
-1. Can a short structured chatbot interview collect usable communication-relevant language from football players?
-2. Do offline LLM-inferred Big Five domain scores (from transcripts only) show descriptive alignment with BFI-2-S domain scores?
-
-A post-hoc analysis of participants who wrote more than 100 words is treated as exploratory only (reported in the appended paper).
-
-## 1.4 Contributions
-
-The thesis contributes: (a) a deployed web stack and six-scenario chat instrument for football communication reflection; (b) a reproducible offline analysis pipeline (transcript-only LLM judge, correlation with BFI-2-S); and (c) transparent pilot results from N = 15 complete sessions, including weak main-sample alignment and substantial funnel attrition from a larger number of initiated sessions.
-
-## 1.5 Scope
-
-The study is a single-context, small-N exploratory pilot (twelve amateur and three semi-professional athletes). It does not include LIWC lexical modelling, embedding regression, confirmatory hypothesis testing, or use of LLM Big Five scores during the live chat. Results orient future work rather than support high-stakes decisions.
-
-## 1.6 Thesis outline
-
-Chapter 2 summarises the scientific background. Chapter 3 describes research questions, the study framework, and methodology. Chapter 4 summarises results and discussion from the appended article. Chapter 5 maps the work to master’s programme learning outcomes. Chapter 6 contains the full article (Introduction through Conclusion, with appendices), including detailed background, methods, results, and references [1]–[15].
+Coach–athlete communication shapes how football players interpret feedback, recover from mistakes, and stay engaged with training, but academy and semi-professional clubs in Sweden and Greece often lack structured, low-cost tools to capture how individual players prefer to communicate. Standard self-report instruments such as the Big Five Inventory–2 Short Form (BFI-2-S) are reliable, but they tell coaches little about how athletes actually describe handling pressure, disagreement, or new tactical roles in their own words. At the same time, recent computational work — including chatbot-based personality assessment by Fan et al. and LLM-based inference by Peters, Cerf, and Matz — suggests that short conversational text can carry psychologically meaningful information when the conversation is designed to elicit it. To explore this for football, this master's thesis developed a mobile-friendly web application (Field Echo) that combines a BFI-2-S questionnaire with a six-scenario chatbot interview, and then compares offline transcript-only GPT-4o judgments of Big Five domains with the participant's own BFI-2-S domain means. The study was conducted as an exploratory feasibility pilot with athletes recruited through coach-mediated and peer channels at participating clubs in Sweden and Greece (Umeå FC, AIK FC, AEK FC). It does not aim to validate an automatic personality test, support talent selection, or replace qualified sport psychologists. Instead, it asks whether short, sport-specific chatbot interviews can collect usable language, and whether transcript-only LLM judgments line up with established self-report measures in a small, real-world sample.

@@ -40,6 +40,15 @@ Track progress in `THESIS_WORD_COUNT.md`.
 Draft Results section ~1200 words, exploratory pilot tone.
 ```
 
+## Export to Word (Pandoc)
+
+1. Install [Pandoc](https://pandoc.org/).
+2. Keep your styles in **`My Template.docx`** at the repo root (synced automatically).
+3. Run from repo root: `.\thesis\build.ps1` → updates **`output/methods.docx`** only.
+4. Full paper/thesis: `-Target paper` or `-Target thesis` (optional).
+
+Full guide: **`PANDOC.md`**.
+
 ## Analysis outputs (do not edit)
 
 Source data and figures live in `../analysis/output/`. Copy PNGs into `thesis/figures/` when inserting in Word.

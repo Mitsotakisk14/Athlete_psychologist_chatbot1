@@ -12,7 +12,7 @@ Update after each drafting session. Targets: thesis body ~3,000 | paper ~6,000.
 | `draft/05_learning_outcomes.md` | 700 | 466 | draft |
 | **Thesis body subtotal** | **~3000** | **~2613** | draft |
 | `draft/paper/00_abstract.md` | 250 | 277 | draft |
-| `draft/paper/` (I–VI + appendices) | 6000 | ~5500+ | draft |
-| **Grand total (excl. refs)** | **~9000** | **~8400+** | |
+| `draft/paper/Paper_Whole.md` (full article) | 6000 | 6330 | draft |
+| **Grand total (excl. refs)** | **~9000** | **~8943+** | |
 
 Note: Wrapper chapters are intentionally concise (similar density to template example). Expand Ch 2–3 if examiner requests more detail.

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620">
+  <defs>
+    <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7AB8D9"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="620" fill="#222428"/>
+
+  <g font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="13" fill="#E5E7EB" text-anchor="middle">
+
+    <!-- User message -->
+    <rect x="380" y="30" width="200" height="50" rx="6" ry="6" fill="#4A4E55" stroke="#7A7E85" stroke-width="1.2"/>
+    <text x="480" y="60">User message</text>
+
+    <!-- arrow to classifier -->
+    <line x1="480" y1="80" x2="480" y2="130" stroke="#7AB8D9" stroke-width="1.8" marker-end="url(#ah2)"/>
+
+    <!-- HumanMessageClassifier -->
+    <rect x="350" y="130" width="260" height="80" rx="6" ry="6" fill="#4A4E55" stroke="#7A7E85" stroke-width="1.2"/>
+    <text x="480" y="165">HumanMessageClassifier</text>
+    <text x="480" y="188" font-size="11" fill="#B8BCC5">(moderation pre-check)</text>
+
+    <!-- branch arrows -->
+    <path d="M 430 210 L 430 240 L 240 240 L 240 270" stroke="#7AB8D9" stroke-width="1.8" fill="none" marker-end="url(#ah2)"/>
+    <path d="M 530 210 L 530 240 L 740 240 L 740 270" stroke="#7AB8D9" stroke-width="1.8" fill="none" marker-end="url(#ah2)"/>
+
+    <!-- decision labels -->
+    <rect x="295" y="230" width="100" height="20" rx="2" ry="2" fill="#000"/>
+    <text x="345" y="245" font-size="11" fill="#E5E7EB">sufficient_answer</text>
+
+    <rect x="565" y="230" width="110" height="20" rx="2" ry="2" fill="#000"/>
+    <text x="620" y="245" font-size="11" fill="#E5E7EB">insufficient_answer</text>
+
+    <!-- UserTraitsExtractor -->
+    <rect x="110" y="270" width="260" height="80" rx="6" ry="6" fill="#4A4E55" stroke="#7A7E85" stroke-width="1.2"/>
+    <text x="240" y="305">UserTraitsExtractor</text>
+    <text x="240" y="328" font-size="11" fill="#B8BCC5">update 1 of 6 fields</text>
+
+    <!-- LastSystemMessageGenerator -->
+    <rect x="590" y="270" width="300" height="80" rx="6" ry="6" fill="#4A4E55" stroke="#7A7E85" stroke-width="1.2"/>
+    <text x="740" y="305">LastSystemMessageGenerator</text>
+    <text x="740" y="328" font-size="11" fill="#B8BCC5">clarify same field</text>
+
+    <!-- arrow to CompletionCheck -->
+    <line x1="240" y1="350" x2="240" y2="400" stroke="#7AB8D9" stroke-width="1.8" marker-end="url(#ah2)"/>
+
+    <!-- CompletionCheck -->
+    <rect x="110" y="400" width="260" height="60" rx="6" ry="6" fill="#4A4E55" stroke="#7A7E85" stroke-width="1.2"/>
+    <text x="240" y="425">CompletionCheck</text>
+    <text x="240" y="445" font-size="11" fill="#B8BCC5">6 of 6 fields filled?</text>
+
+    <!-- yes/no branches -->
+    <path d="M 180 460 L 180 490 L 115 490 L 115 510" stroke="#7AB8D9" stroke-width="1.8" fill="none" marker-end="url(#ah2)"/>
+    <path d="M 300 460 L 300 490 L 390 490 L 390 510" stroke="#7AB8D9" stroke-width="1.8" fill="none" marker-end="url(#ah2)"/>
+
+    <rect x="125" y="480" width="40" height="20" rx="2" ry="2" fill="#000"/>
+    <text x="145" y="495" font-size="11" fill="#E5E7EB">yes</text>
+
+    <rect x="345" y="480" width="40" height="20" rx="2" ry="2" fill="#000"/>
+    <text x="365" y="495" font-size="11" fill="#E5E7EB">no</text>
+
+    <!-- CompletionProcessBlock -->
+    <rect x="15" y="510" width="200" height="60" rx="6" ry="6" fill="#4A4E55" stroke="#7A7E85" stroke-width="1.2"/>
+    <text x="115" y="538">CompletionProcessBlock</text>
+    <text x="115" y="558" font-size="11" fill="#B8BCC5">wrap-up</text>
+
+    <!-- QuestionProcessBlock -->
+    <rect x="240" y="510" width="300" height="60" rx="6" ry="6" fill="#4A4E55" stroke="#7A7E85" stroke-width="1.2"/>
+    <text x="390" y="538">QuestionProcessBlock</text>
+    <text x="390" y="558" font-size="11" fill="#B8BCC5">next scenario question</text>
+
+    <!-- Loop back from LSMG to User message -->
+    <path d="M 890 310 L 935 310 L 935 55 L 580 55" stroke="#7AB8D9" stroke-width="1.8" fill="none" stroke-dasharray="5,4" marker-end="url(#ah2)"/>
+    <rect x="660" y="45" width="80" height="20" rx="2" ry="2" fill="#000"/>
+    <text x="700" y="60" font-size="11" fill="#E5E7EB">loop back</text>
+
+  </g>
+</svg>

@@ -42,6 +42,6 @@ Figure B.1 shows the main `AthleteChatbotV1` process-block chain (classify user 
 
 ## Appendix C — Web application screenshots
 
-Five screenshots document the participant-facing UI (mobile layout): (C.1) consent screen, (C.2) demographics/context fields, (C.3) BFI-2-S questionnaire, (C.4) chatbot interview, (C.5) completion or export step. They are placed in the appendix so the main text stays within word limits; Methods (Section B) refers to Figure 1 for a single overview of the flow.
+Five screenshots document the participant-facing UI (mobile layout): (C.1) consent screen, (C.2) demographics/context fields, (C.3) BFI-2-S questionnaire, (C.4) chatbot interview, (C.5) completion or export step. They are placed in the appendix so the main text stays within word limits; Methods (Section III.B) uses **Figure 1** as a single overview of the flow.
 
 *[Insert Figures C.1–C.5 here in Word, in order, with short captions.]*
