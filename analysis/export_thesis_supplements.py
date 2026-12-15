@@ -236,6 +236,209 @@ def kendall_cross_trait_matrix(judgments: list[dict[str, Any]]) -> dict[str, Any
     }
 
 
+DOMAIN_PLOT_LABELS = {
+    "extraversion": "Extraversion",
+    "agreeableness": "Agreeableness",
+    "conscientiousness": "Conscientiousness",
+    "negative_emotionality": "Negative\nemotionality",
+    "open_mindedness": "Open-\nmindedness",
+}
+
+
+def plot_domain_means_sd(judgments: list[dict[str, Any]], path: Path) -> None:
+    """Grouped BFI vs LLM means with SD error bars and LLM−BFI labels."""
+    n = len(judgments)
+    bfi_means: list[float] = []
+    bfi_sds: list[float] = []
+    llm_means: list[float] = []
+    llm_sds: list[float] = []
+    diffs: list[float] = []
+
+    for domain in BFI_DOMAINS:
+        bfi = [float(j["bfi_scores"][domain]) for j in judgments]
+        llm = [float(j["llm_big_five_judgment"][domain]["score"]) for j in judgments]
+        bm = statistics.mean(bfi)
+        lm = statistics.mean(llm)
+        bfi_means.append(bm)
+        llm_means.append(lm)
+        bfi_sds.append(statistics.stdev(bfi) if n > 1 else 0.0)
+        llm_sds.append(statistics.stdev(llm) if n > 1 else 0.0)
+        # Round means first so labels match Table 1 (e.g. extraversion −0.06).
+        diffs.append(round(lm, 2) - round(bm, 2))
+
+    x = np.arange(len(BFI_DOMAINS))
+    width = 0.36
+    fig, ax = plt.subplots(figsize=(10.5, 4.8))
+    ax.bar(
+        x - width / 2,
+        bfi_means,
+        width,
+        yerr=bfi_sds,
+        label="BFI-2-S",
+        color="#2a6f97",
+        capsize=4,
+        error_kw={"linewidth": 0.9, "ecolor": "0.2"},
+        zorder=2,
+    )
+    ax.bar(
+        x + width / 2,
+        llm_means,
+        width,
+        yerr=llm_sds,
+        label="LLM judge",
+        color="#94d2bd",
+        capsize=4,
+        error_kw={"linewidth": 0.9, "ecolor": "0.2"},
+        zorder=2,
+    )
+
+    for i, diff in enumerate(diffs):
+        y_top = max(bfi_means[i] + bfi_sds[i], llm_means[i] + llm_sds[i]) + 0.10
+        ax.plot(
+            [x[i] - width / 2, x[i] + width / 2],
+            [y_top, y_top],
+            color="0.35",
+            linewidth=0.8,
+            zorder=3,
+        )
+        ax.text(
+            x[i],
+            y_top + 0.05,
+            f"{diff:+.2f}",
+            ha="center",
+            va="bottom",
+            fontsize=10,
+            color="#bc4749" if diff < 0 else "#2a6f97",
+            zorder=4,
+        )
+
+    ax.set_xticks(x)
+    ax.set_xticklabels([DOMAIN_PLOT_LABELS[d] for d in BFI_DOMAINS])
+    ax.set_ylabel("Score (1–5)")
+    ax.set_ylim(1, 5.45)
+    ax.legend(frameon=False, loc="upper left")
+    ax.set_title(f"Domain means with 1 SD error bars (N={n})")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    plt.tight_layout()
+    plt.savefig(path, dpi=150)
+    plt.close()
+    print(f"Wrote {path}")
+
+
+def plot_domain_raw_points(judgments: list[dict[str, Any]], path: Path) -> None:
+    """Paired strip plot: raw BFI/LLM points, mean marks, LLM−BFI labels (no SD bars)."""
+    n = len(judgments)
+    rng = np.random.default_rng(42)
+    offset = 0.18
+    jitter = 0.06
+
+    bfi_means: list[float] = []
+    llm_means: list[float] = []
+    diffs: list[float] = []
+    bfi_all: list[list[float]] = []
+    llm_all: list[list[float]] = []
+
+    for domain in BFI_DOMAINS:
+        bfi = [float(j["bfi_scores"][domain]) for j in judgments]
+        llm = [float(j["llm_big_five_judgment"][domain]["score"]) for j in judgments]
+        bm = statistics.mean(bfi)
+        lm = statistics.mean(llm)
+        bfi_means.append(bm)
+        llm_means.append(lm)
+        diffs.append(round(lm, 2) - round(bm, 2))
+        bfi_all.append(bfi)
+        llm_all.append(llm)
+
+    x = np.arange(len(BFI_DOMAINS))
+    fig, ax = plt.subplots(figsize=(10.5, 4.8))
+
+    for i in range(len(BFI_DOMAINS)):
+        xb = x[i] - offset + rng.uniform(-jitter, jitter, size=n)
+        xl = x[i] + offset + rng.uniform(-jitter, jitter, size=n)
+        for j in range(n):
+            ax.plot(
+                [xb[j], xl[j]],
+                [bfi_all[i][j], llm_all[i][j]],
+                color="0.75",
+                linewidth=0.7,
+                zorder=1,
+            )
+        ax.scatter(
+            xb,
+            bfi_all[i],
+            s=36,
+            color="#2a6f97",
+            alpha=0.85,
+            edgecolors="white",
+            linewidths=0.4,
+            zorder=2,
+            label="BFI-2-S" if i == 0 else None,
+        )
+        ax.scatter(
+            xl,
+            llm_all[i],
+            s=36,
+            color="#94d2bd",
+            alpha=0.9,
+            edgecolors="0.3",
+            linewidths=0.4,
+            zorder=2,
+            label="LLM judge" if i == 0 else None,
+        )
+        ax.scatter(
+            [x[i] - offset],
+            [bfi_means[i]],
+            marker="_",
+            s=220,
+            color="#1b4f72",
+            linewidths=2.2,
+            zorder=3,
+        )
+        ax.scatter(
+            [x[i] + offset],
+            [llm_means[i]],
+            marker="_",
+            s=220,
+            color="#1b7a5a",
+            linewidths=2.2,
+            zorder=3,
+        )
+
+    for i, diff in enumerate(diffs):
+        y_top = max(max(bfi_all[i]), max(llm_all[i])) + 0.18
+        ax.plot(
+            [x[i] - offset, x[i] + offset],
+            [y_top, y_top],
+            color="0.35",
+            linewidth=0.8,
+            zorder=3,
+        )
+        ax.text(
+            x[i],
+            y_top + 0.05,
+            f"{diff:+.2f}",
+            ha="center",
+            va="bottom",
+            fontsize=10,
+            color="#bc4749" if diff < 0 else "#2a6f97",
+            zorder=4,
+        )
+
+    ax.set_xticks(x)
+    ax.set_xticklabels([DOMAIN_PLOT_LABELS[d] for d in BFI_DOMAINS])
+    ax.set_ylabel("Score (1–5)")
+    ax.set_ylim(1, 5.45)
+    ax.legend(frameon=False, loc="upper left")
+    ax.set_title(f"Individual scores with mean marks (N={n})")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    plt.tight_layout()
+    plt.savefig(path, dpi=150)
+    plt.close()
+    print(f"Wrote {path}")
+
+
 def plot_correlation_bars(corr_rows: list[dict[str, Any]], path: Path) -> None:
     domains = [r["domain"] for r in corr_rows]
     rhos = [r["spearman_rho"] for r in corr_rows]
@@ -329,6 +532,8 @@ def main() -> None:
 
     print("=== Descriptives ===")
     export_descriptives(judgments, session_meta, OUTPUT_DIR)
+    plot_domain_means_sd(judgments, OUTPUT_DIR / "bfi_llm_means_sd.png")
+    plot_domain_raw_points(judgments, OUTPUT_DIR / "bfi_llm_raw_points.png")
 
     print("\n=== Main sample correlations + figures ===")
     export_correlation_bundle(

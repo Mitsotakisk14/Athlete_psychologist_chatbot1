@@ -1,0 +1,209 @@
+{
+  "minors": {
+    "label": "minors_under18",
+    "n": 7,
+    "words_min": 66,
+    "words_max": 310,
+    "words_mean": 145.6,
+    "words_lt_100": 3,
+    "sessions": [
+      {
+        "session_id": "4754e152",
+        "age": "under-18",
+        "user_msgs": 5,
+        "words": 310,
+        "sport": "football",
+        "level": "academy",
+        "note": []
+      },
+      {
+        "session_id": "9c5cbaf1",
+        "age": "under-18",
+        "user_msgs": 7,
+        "words": 79,
+        "sport": "football",
+        "level": "academy",
+        "note": []
+      },
+      {
+        "session_id": "038475aa",
+        "age": "under-18",
+        "user_msgs": 8,
+        "words": 135,
+        "sport": "football",
+        "level": "academy",
+        "note": []
+      },
+      {
+        "session_id": "476fb0f7",
+        "age": "under-18",
+        "user_msgs": 6,
+        "words": 66,
+        "sport": "football",
+        "level": "academy",
+        "note": [
+          "non_latin_script"
+        ]
+      },
+      {
+        "session_id": "c798c010",
+        "age": "under-18",
+        "user_msgs": 6,
+        "words": 117,
+        "sport": "football",
+        "level": "academy",
+        "note": []
+      },
+      {
+        "session_id": "3eec7a3b",
+        "age": "under-18",
+        "user_msgs": 6,
+        "words": 96,
+        "sport": "football",
+        "level": "academy",
+        "note": []
+      },
+      {
+        "session_id": "9bcb2092",
+        "age": "under-18",
+        "user_msgs": 8,
+        "words": 216,
+        "sport": "football",
+        "level": "academy",
+        "note": []
+      }
+    ]
+  },
+  "adults_main_N15": {
+    "label": "adults_main",
+    "n": 15,
+    "words_min": 40,
+    "words_max": 200,
+    "words_mean": 107.1,
+    "words_lt_100": 8,
+    "sessions": [
+      {
+        "session_id": "adc9ac13",
+        "age": "18-24",
+        "user_msgs": 6,
+        "words": 46,
+        "sport": "football",
+        "level": "amateur"
+      },
+      {
+        "session_id": "43d05e34",
+        "age": "18-24",
+        "user_msgs": 4,
+        "words": 124,
+        "sport": "football",
+        "level": "amateur"
+      },
+      {
+        "session_id": "804a6574",
+        "age": "25-34",
+        "user_msgs": 6,
+        "words": 83,
+        "sport": "football",
+        "level": "amateur"
+      },
+      {
+        "session_id": "114a1c05",
+        "age": "25-34",
+        "user_msgs": 6,
+        "words": 96,
+        "sport": "Basketball",
+        "level": "amateur"
+      },
+      {
+        "session_id": "6d6933dc",
+        "age": "25-34",
+        "user_msgs": 6,
+        "words": 111,
+        "sport": "football",
+        "level": "amateur"
+      },
+      {
+        "session_id": "1e4b62a3",
+        "age": "18-24",
+        "user_msgs": 6,
+        "words": 182,
+        "sport": "football",
+        "level": "amateur"
+      },
+      {
+        "session_id": "a867d0d9",
+        "age": "25-34",
+        "user_msgs": 5,
+        "words": 58,
+        "sport": "Running",
+        "level": "amateur"
+      },
+      {
+        "session_id": "74111d71",
+        "age": "25-34",
+        "user_msgs": 5,
+        "words": 199,
+        "sport": "football",
+        "level": "amateur"
+      },
+      {
+        "session_id": "fb2d0d8d",
+        "age": "25-34",
+        "user_msgs": 6,
+        "words": 137,
+        "sport": "football",
+        "level": "amateur"
+      },
+      {
+        "session_id": "5cbdff5c",
+        "age": "25-34",
+        "user_msgs": 6,
+        "words": 40,
+        "sport": "football",
+        "level": "semi-pro"
+      },
+      {
+        "session_id": "c54bd7a9",
+        "age": "25-34",
+        "user_msgs": 6,
+        "words": 52,
+        "sport": "football",
+        "level": "amateur"
+      },
+      {
+        "session_id": "e905e1b0",
+        "age": "25-34",
+        "user_msgs": 6,
+        "words": 92,
+        "sport": "Basketball",
+        "level": "amateur"
+      },
+      {
+        "session_id": "50530597",
+        "age": "18-24",
+        "user_msgs": 6,
+        "words": 200,
+        "sport": "football",
+        "level": "amateur"
+      },
+      {
+        "session_id": "eff018fc",
+        "age": "25-34",
+        "user_msgs": 6,
+        "words": 47,
+        "sport": "Basketball",
+        "level": "semi-pro"
+      },
+      {
+        "session_id": "dc7ea321",
+        "age": "25-34",
+        "user_msgs": 7,
+        "words": 139,
+        "sport": "football",
+        "level": "semi-pro"
+      }
+    ]
+  },
+  "spearman_status": "completed"
+}
+

@@ -56,7 +56,7 @@ SCENARIOS = [
     },
 ]
 
-JUDGE_SYSTEM_PROMPT = """You are a research assistant performing text-based Big Five judgment from a coach–athlete chatbot interview transcript.
+JUDGE_SYSTEM_PROMPT = """You are a research assistant performing text-based Big Five judgment from a coach-athlete chatbot interview transcript.
 
 Rules:
 - Judge ONLY from the athlete's answers in the transcript below.

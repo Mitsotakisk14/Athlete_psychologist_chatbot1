@@ -1,0 +1,36 @@
+session_id,domain,bfi_score,llm_score,llm_confidence,llm_evidence
+4754e152-b3f6-4018-855e-08d433a33945,extraversion,3.67,4,medium,Prefers to speak up directly in disagreements and uses intensity as motivation.
+4754e152-b3f6-4018-855e-08d433a33945,agreeableness,3.83,4,medium,Handles disagreements by speaking respectfully and listening to others' views to find a solution.
+4754e152-b3f6-4018-855e-08d433a33945,conscientiousness,3.67,5,high,"Relies on a steady routine, expects clear roles, and reflects deeply on performance."
+4754e152-b3f6-4018-855e-08d433a33945,negative_emotionality,2,3,medium,Feels frustration and adrenaline but quickly regains control by focusing on feedback.
+4754e152-b3f6-4018-855e-08d433a33945,open_mindedness,3.5,5,high,"Curious about new roles, adapts methods to personal style, and reflects deeply after sessions."
+9c5cbaf1-6e9e-408c-b56c-39df06bc8ff6,extraversion,3.33,3,medium,"Tries to explain self, makes up for mistakes, speaks up but doesn't want to be seen as a leader."
+9c5cbaf1-6e9e-408c-b56c-39df06bc8ff6,agreeableness,4,3,low,"Tries to make up for mistakes, but limited evidence on cooperation or trust."
+9c5cbaf1-6e9e-408c-b56c-39df06bc8ff6,conscientiousness,3.5,2,low,Limited evidence of preparation or routines; listens to music but no detailed plan mentioned.
+9c5cbaf1-6e9e-408c-b56c-39df06bc8ff6,negative_emotionality,2.5,2,medium,"Thinks about mistakes and tries to find solutions, indicating some stress but not high emotionality."
+9c5cbaf1-6e9e-408c-b56c-39df06bc8ff6,open_mindedness,2.83,4,medium,"Willing to adapt to new ideas and roles, tries to be the best, and reflects on performance."
+038475aa-3c9f-4999-9588-2f3e80fda2d7,extraversion,3.33,4,medium,"The athlete mentions trying to stop arguments and encouraging teammates, indicating a tendency to speak up and engage with others."
+038475aa-3c9f-4999-9588-2f3e80fda2d7,agreeableness,3.33,3,medium,"The athlete avoids conflict and feels disappointed with themselves after a mistake, suggesting a mix of cooperative and self-critical tendencies."
+038475aa-3c9f-4999-9588-2f3e80fda2d7,conscientiousness,3,3,low,"The athlete reflects on past performances and likes to watch videos to improve skills, but lacks clear evidence of structured preparation or routines."
+038475aa-3c9f-4999-9588-2f3e80fda2d7,negative_emotionality,4.33,4,medium,"The athlete feels 'very disappointed' and finds it difficult to regain control after a mistake, indicating sensitivity to stress and self-criticism."
+038475aa-3c9f-4999-9588-2f3e80fda2d7,open_mindedness,2.67,4,medium,"The athlete is willing to try new roles and methods if they are not too risky and likes to explore different ways to improve, showing openness to new experiences."
+476fb0f7-5e7e-41fc-9dbc-ff4c2d68284e,extraversion,4,4,medium,Μιλάω για να αυξήσω την ψυχολογία τησ ομαδας
+476fb0f7-5e7e-41fc-9dbc-ff4c2d68284e,agreeableness,3.17,2,medium,Λέω την γνώμη μου και κάποιες φορές νευριαζω πολύ
+476fb0f7-5e7e-41fc-9dbc-ff4c2d68284e,conscientiousness,3.17,3,low,Πριν από ένα ματς σκέφτομαι μερικές κινήσεις που μπορώ να κάνω
+476fb0f7-5e7e-41fc-9dbc-ff4c2d68284e,negative_emotionality,2,4,medium,Νιώθω νευριασμενος
+476fb0f7-5e7e-41fc-9dbc-ff4c2d68284e,open_mindedness,2.5,4,high,Θα έπαιζα στον νέο ρόλο γιατί θα το είχε ανάγκη η ομαδα; Σκέφτομαι την προπόνηση και τι θα μπορούσα να κάνω καλυτερα
+c798c010-762c-4084-bab0-715a09bcfff7,extraversion,3.83,4,medium,The athlete mentions speaking up to solve problems and trying to motivate teammates and themselves.
+c798c010-762c-4084-bab0-715a09bcfff7,agreeableness,4.33,3,medium,"The athlete listens to the coach and speaks up to solve problems, indicating some level of cooperation and respect."
+c798c010-762c-4084-bab0-715a09bcfff7,conscientiousness,4.17,3,medium,"The athlete prepares mentally, listens to the coach, and thinks about mistakes to avoid them next time."
+c798c010-762c-4084-bab0-715a09bcfff7,negative_emotionality,2.67,3,medium,"The athlete feels embarrassed but tries to move past mistakes to improve, indicating some stress sensitivity but also resilience."
+c798c010-762c-4084-bab0-715a09bcfff7,open_mindedness,3.17,4,medium,"The athlete is willing to try new methods, listens to the coach, and reflects on mistakes to improve."
+3eec7a3b-e6bc-4a2f-80f5-3544946d6445,extraversion,3.83,3,medium,Encourages others and focuses on own role; does not strongly indicate leadership or visibility.
+3eec7a3b-e6bc-4a2f-80f5-3544946d6445,agreeableness,3.67,4,high,Tries to understand the coach's view; acknowledges mistakes and regains control by rationalizing.
+3eec7a3b-e6bc-4a2f-80f5-3544946d6445,conscientiousness,3.33,2,medium,Does not have a routine before matches; focuses on performance reflection but lacks strong planning evidence.
+3eec7a3b-e6bc-4a2f-80f5-3544946d6445,negative_emotionality,2.5,3,medium,Feels guilty and angry after mistakes but regains control by rationalizing that all players make mistakes.
+3eec7a3b-e6bc-4a2f-80f5-3544946d6445,open_mindedness,3.17,4,high,Willing to try new roles and methods; likes to reflect on performance to improve.
+9bcb2092-b732-4e1d-bc2d-41ae6e41dd27,extraversion,3.5,4,medium,"Speaks directly in disagreements, tries to unite the team by gathering them and encouraging them to play for each other."
+9bcb2092-b732-4e1d-bc2d-41ae6e41dd27,agreeableness,3.83,4,medium,"Trusts the coach and is positive about their choices, tries to unite the team, speaks directly in disagreements."
+9bcb2092-b732-4e1d-bc2d-41ae6e41dd27,conscientiousness,3.83,4,medium,"Prepares psychologically and physically for games, makes judgments of performance to improve, works on weaknesses."
+9bcb2092-b732-4e1d-bc2d-41ae6e41dd27,negative_emotionality,2.33,2,medium,"Does not feel embarrassed or sad about mistakes, tries to correct mistakes and prove mental capacity."
+9bcb2092-b732-4e1d-bc2d-41ae6e41dd27,open_mindedness,3,4,medium,"Positive about new roles or methods, trusts the coach's guidance, open to trying new things."

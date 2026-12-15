@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "extraversion",
+    "n": 7,
+    "spearman_rho": 0.16101529717988267,
+    "spearman_p": 0.7301815197718774,
+    "pearson_r": 0.15965945699272033,
+    "pearson_p": 0.7323950778068573
+  },
+  {
+    "domain": "agreeableness",
+    "n": 7,
+    "spearman_rho": 0.2335496832484569,
+    "spearman_p": 0.6142379490608172,
+    "pearson_r": 0.3840653888581727,
+    "pearson_p": 0.39499456002649513
+  },
+  {
+    "domain": "conscientiousness",
+    "n": 7,
+    "spearman_rho": 0.3555285645684319,
+    "spearman_p": 0.43384683252236317,
+    "pearson_r": 0.31622592321944887,
+    "pearson_p": 0.48959241566739264
+  },
+  {
+    "domain": "negative_emotionality",
+    "n": 7,
+    "spearman_rho": 0.09622504486493764,
+    "spearman_p": 0.8373985197577309,
+    "pearson_r": 0.38432311130416275,
+    "pearson_p": 0.39465024001269106
+  },
+  {
+    "domain": "open_mindedness",
+    "n": 7,
+    "spearman_rho": 0.6179143806533246,
+    "spearman_p": 0.13920002190140487,
+    "pearson_r": 0.6789242558498484,
+    "pearson_p": 0.09351303014288807
+  }
+]

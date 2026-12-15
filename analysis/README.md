@@ -17,9 +17,19 @@ The live FastAPI chatbot never receives BFI data in `chatbot_state`.
 
 ```
 analysis/data/sessions.csv
+analysis/data/minorsessions.csv   # optional under-18 exploratory set (not main N)
 ```
 
 Semicolon-delimited Lovable export. Raw CSV is gitignored (GDPR).
+
+Optional paths:
+
+```bash
+python analysis/sanity_check.py --data analysis/data/minorsessions.csv
+python analysis/run_llm_inference.py --data analysis/data/minorsessions.csv --output-dir analysis/output_minors --n-runs 1 --no-plot
+```
+
+Writes to `analysis/output_minors/` so adult `analysis/output/` is not overwritten.
 
 ## Setup
 
@@ -71,6 +81,8 @@ python analysis/export_thesis_supplements.py --include-subgroup
 Creates:
 
 - `descriptives_summary.json` / `.csv` — BFI, LLM, word count, completion time
+- `bfi_llm_means_sd.png` — grouped BFI vs LLM means with SD error bars (paper Fig. 4)
+- `bfi_llm_raw_points.png` — paired raw points with mean marks (optional App. D)
 - `correlation_report_with_ci_main.json` — Pearson, Spearman, Kendall + bootstrap 95% CIs
 - `correlation_bars_main.png` — Spearman rho per trait
 - `kendall_cross_trait_main.json` — 5×5 cross-trait Kendall table
@@ -85,4 +97,5 @@ Does **not** overwrite `correlation_report.json` or `judgments.jsonl`.
 - `output/correlation_report.json` — main sample
 - `output/results.csv` — long format for appendix
 - `output/bfi_llm_correlation.png`
+- `output/bfi_llm_means_sd.png`
 - `output/correlation_report_words_gt*.json` — exploratory subgroups
